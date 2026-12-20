@@ -1,19 +1,48 @@
 project: SU2-Plaquette-Gaps
-draft: "0.1"
-scope: "Integer checks for the large-parameter supporting lines of Section 5"
-source: "Coefficients.lean"
-checked_engine: "lean4-wasm 0.0.0, Lean 4.28.0-pre, commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981"
-native_recheck_target: "leanprover/lean4:v4.34.1"
-native_recheck_status: "pending"
-mathlib: "not used"
+native: "leanprover/lean4:v4.34.1"
+native_commit: "5045d0056413266e57c625dcd7c365b10e377c52"
+native_audit: "verification/lean-native.txt"
+mathlib: false
+scope:
+  Coefficients.lean: "Four integer certificates for the supporting lines in Section 5"
+  Interference.lean: "Ordered-ring and polynomial identities, plus a comparison conditional on explicit analytic hypotheses"
+excluded:
+  - "Lattice geometry and the spectral problem"
+  - "Calculus on SU(2), elliptic and stochastic estimates and continuity"
+  - "Instantiating the abstract comparison with an actual Wilson vacuum"
+  - "Any assertion for all finite couplings or the continuum limit"
 declarations:
   - PlaquetteGap.threePhysical
   - PlaquetteGap.fourPhysical
   - PlaquetteGap.threeOdd
   - PlaquetteGap.fourOdd
-proof_method: "unfold and decide"
-excluded:
-  - "Equivalence of the spectral problem and the claims of the manuscript"
-  - "Rotor estimates, variational principles, gauge reduction and stability"
-  - "The passage from the four rows of integers to the continuous bounds"
-  - "Continuum Yang-Mills theory"
+  - PlaquetteGap.Wilson.quaternionGram
+  - PlaquetteGap.Wilson.projectionSquare
+  - PlaquetteGap.Wilson.crossSquare
+  - PlaquetteGap.Wilson.triangleIdentity
+  - PlaquetteGap.Wilson.sharedRotation
+  - PlaquetteGap.Wilson.sixArmIdentity
+  - PlaquetteGap.Wilson.triangleLoss
+  - PlaquetteGap.Wilson.axialConstant
+  - PlaquetteGap.Wilson.axialOther
+  - PlaquetteGap.Wilson.transverseEven
+  - PlaquetteGap.Wilson.transverseOdd
+  - PlaquetteGap.Wilson.commutatorCharge
+  - PlaquetteGap.Wilson.contactLoss
+  - PlaquetteGap.Wilson.fourPrivate
+  - PlaquetteGap.Wilson.noShared
+  - PlaquetteGap.Wilson.outerVertex
+  - PlaquetteGap.Wilson.geometricCost
+  - PlaquetteGap.Wilson.oneCharge
+  - PlaquetteGap.Wilson.twoCharges
+  - PlaquetteGap.Wilson.rowPolynomial
+  - PlaquetteGap.Wilson.slopeBound
+  - PlaquetteGap.Wilson.rowBarrier
+  - PlaquetteGap.Wilson.conditionalGap
+  - PlaquetteGap.Wilson.obstruction
+  - PlaquetteGap.Wilson.regularCorners
+  - PlaquetteGap.Wilson.exceptionalCorner
+  - PlaquetteGap.Wilson.endpointMix
+  - PlaquetteGap.Wilson.driftLoss
+  - PlaquetteGap.Wilson.sevenLinkDrift
+  - PlaquetteGap.Wilson.fromAnalyticEstimates

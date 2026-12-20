@@ -1,0 +1,4 @@
+M = 7, 8, 9, 10, 13. All charge separations and Wilson row counts passed.
+Shared and private link Laplacians passed exact quaternion differentiation.
+All eight corner matrices and both transverse signs passed.
+Boundary margin 409/1467648. Response 83/504. Conditional lower bound 113/504.

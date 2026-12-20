@@ -1,7 +1,7 @@
 import Init
 
 /-!
-Integer certificates for the four supporting lines in Section 4.
+Integer certificates for the four supporting lines in Section 5.
 All vector entries are thousandths. The target is in tenths.
 This file checks the rational constants only. It does not formalise
 the analysis of the operators, the gap theorem or the continuum limit.

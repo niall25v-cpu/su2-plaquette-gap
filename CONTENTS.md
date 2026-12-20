@@ -18,6 +18,12 @@
 | Proposition 8 | A smooth family for which chosen pairs are independent but the gap closes | Two-branch density and a Rayleigh quotient | Written argument, posterior identity checked |
 | §9 | Continuum limit | Unresolved | No claim |
 
+## Wilson interference and the homogeneous lattice
+
+[Proof map](INTERFERENCE.md) · [Lean source](lean/Interference.lean) · [Native dependency report](verification/lean-native.txt)
+
+The new comparison applies to the scalar inputs of a separate argument. Its hypotheses about the vacuum have not been established in Lean. It does not change the scope of the first manuscript.
+
 ## Questions for an independent reviewer
 
 1. Does the form-domain argument at the interior zero give the proposed radial second-eigenvalue estimate with the regular sphere boundary conditions?

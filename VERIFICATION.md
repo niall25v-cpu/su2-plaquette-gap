@@ -2,7 +2,7 @@
 
 ## Scope
 
-The operator results are arguments on paper. They are neither peer reviewed nor formally checked from first principles. The code has a narrower task. Check the formulas in Section 5 against the Lean definitions and the Python code before relying on the arithmetic.
+The operator results are written arguments awaiting independent review. The code has a narrower task. Check the formulas in Section 5 against the Lean definitions and the Python code before relying on the arithmetic.
 
 ## Run the checks
 
@@ -24,6 +24,8 @@ The scripts may also be invoked individually with Python on Windows. The figure 
 | `identities.py` | SymPy checks three radial expressions, the cancellation at the interior zero, the comparison identity and the derivative used in the trial bound. |
 | `chirality.py` | Applies quaternionic differential operators as polynomials. Also verifies the elementary variance identity used in Proposition 8. |
 | `real_bounds.py` | Z3 checks 29 counterexample queries in exact real arithmetic. Each is unsatisfiable. This includes the small range, supporting lines and their substitutions. A single direct solver query was too slow, so the supplied script uses separate proof obligations. The large-parameter checks share the proof's rational supports. |
+| `interference.py` | Checks five torus sizes, differentiates the shared and private link readings symbolically, checks the eight corner matrices and verifies the rational comparison. |
+| `lean/Interference.lean` | Thirty general algebraic statements including a conditional comparison. See [the proof map](INTERFERENCE.md). |
 | `lean/Coefficients.lean` | Lean verifies the four integer predicates encoding the rows of the support table. Each theorem uses only unfolding and `decide`. |
 
 The Python environment used Python 3.12.16, SymPy 1.14.0 and Z3 5.5.0. An optional GitHub Actions template for these checks is included in `examples/checks.yml`. It is inactive and has not been tested on GitHub.
@@ -34,15 +36,20 @@ Run `make paper` on a TeX Live installation with pdfLaTeX, AMS, geometry, bookta
 
 ## Lean verification
 
-The arithmetic file compiled using Lean 4.28.0-pre, WebAssembly build 38f3c0c45b8df6da2652faff6dcaa15afb5a6981 distributed in lean4-wasm 0.0.0. No Mathlib dependency or unproved declaration is introduced by the source. There are no uses of `sorry`, `axiom` or `native_decide` in the coefficient file.
+The toolchain is pinned by [lean-toolchain](lean/lean-toolchain). Native Lean 4.34.1 on Linux x86-64 compiled both modules with warnings treated as errors. They use Lean core without Mathlib. The historical WebAssembly log in `verification/lean-build.txt` describes the initial coefficient run only.
 
-The local WebAssembly build rejected the standard `#print axioms` command in module mode. A second attempt using Lean.collectAxioms met unresolved compiler-internal declarations in the same build and produced no dependable audit. The **native build and dependency audit are pending**. The included `lean-toolchain` selects a proposed stable 4.34.1 recheck, distinct from the WebAssembly compiler used for this draft. With native Lean managed by Elan, run the following from the root.
+With Lean 4.34.1 or Elan on the path, run from the repository root.
 
 ```sh
 make audit
+make replay
 ```
 
-Check that the four declarations in `lean/formalization.yaml` are exactly those expected and review every reported axiom. Record a fresh log and compiler revision. Do not label the spectral statements as Lean-verified on the basis of these computations.
+The first command builds the modules, runs [Audit.lean](lean/Audit.lean) and checks the dependency reports against the names in [formalization.yaml](lean/formalization.yaml). The second repeats the audit and replays each module from a fresh kernel environment with the bundled `leanchecker`. The [native log](verification/lean-native.txt) records the compiler, all 34 declarations and the replay.
+
+The original four certificate theorems have no axiom dependencies. The new algebraic theorems use only Lean’s standard `propext`, `Classical.choice` and `Quot.sound` in the report. The audit script checks the current single-line theorem declarations and rejects unexpected dependency output. The two proof modules introduce no additional axioms or admitted proofs.
+
+The final theorem, `PlaquetteGap.Wilson.fromAnalyticEstimates`, assumes specific inequalities, a crossing property and an energy identity. Lean has not derived those inputs from the Wilson Hamiltonian. The repository makes no claim of a formalised mass gap.
 
 ## Audit trail
 

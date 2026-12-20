@@ -21,7 +21,9 @@ For the homogeneous model, Section 7 presents a conditional variance bound insid
 
 ### Verification status
 
-Lean checks four numerical certificates in Section 5. The operator analysis is a written argument. The native Lean audit and an independent priority check are pending. Specific objections, corrections and references to prior work are welcome.
+The [native Lean audit](verification/lean-native.txt) covers 34 declarations. Four verify numerical certificates in Section 5. The [Wilson interference development](INTERFERENCE.md) adds 30 algebraic statements, including a conditional bound for a homogeneous lattice. The operator estimates and any inference about a physical spectral gap still require mathematical review. An independent priority check is pending.
+
+With Lean 4.34.1 or Elan and Python 3.12 installed, run `make audit` for the dependency checks or `make replay` to include kernel replay. See [the new Lean source](lean/Interference.lean) for the exact hypotheses.
 
 ## Quick checks
 

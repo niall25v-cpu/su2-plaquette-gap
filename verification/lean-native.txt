@@ -1,0 +1,43 @@
+cd lean && lean --version && lean -DwarningAsError=true -o Coefficients.olean Coefficients.lean
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+cd lean && lean -DwarningAsError=true -o Interference.olean Interference.lean
+python3 checks/lean_audit.py
+'PlaquetteGap.threePhysical' does not depend on any axioms
+'PlaquetteGap.fourPhysical' does not depend on any axioms
+'PlaquetteGap.threeOdd' does not depend on any axioms
+'PlaquetteGap.fourOdd' does not depend on any axioms
+'PlaquetteGap.Wilson.quaternionGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.projectionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.crossSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.triangleIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.sharedRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.sixArmIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.triangleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.axialConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.axialOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.transverseEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.transverseOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.commutatorCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.contactLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.fourPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.noShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.outerVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.geometricCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.oneCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.twoCharges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.rowPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.slopeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.rowBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.conditionalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.regularCorners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.exceptionalCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.endpointMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.driftLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.sevenLinkDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaquetteGap.Wilson.fromAnalyticEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified dependency reports for 34 named theorems.
+cd lean && LEAN_PATH=. leanchecker --fresh -v Coefficients
+replaying Coefficients with --fresh
+cd lean && LEAN_PATH=. leanchecker --fresh -v Interference
+replaying Interference with --fresh
