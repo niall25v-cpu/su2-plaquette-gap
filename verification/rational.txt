@@ -1,0 +1,5 @@
+p=3 physical  small >= 3/2  large >= 8931/8000  squared slope margin = 205621/390625  target > 11/10
+p=4 physical  small >= 39/32  large >= 81/250  squared slope margin = 66489/250000  target > 3/10
+p=3 odd  small >= 99/16  large >= 99/16  squared slope margin = 2241/40000  target > 6
+p=4 odd  small >= 189/32  large >= 11097/2000  squared slope margin = 249/2500  target > 11/2
+Geometry of 3 x 3 x 3 cell checked. 81 links, 13 in the book, 77 other faces.

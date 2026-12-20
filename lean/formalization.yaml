@@ -1,0 +1,19 @@
+project: SU2-Plaquette-Gaps
+draft: "0.1"
+scope: "Integer checks for the large-parameter supporting lines of Section 5"
+source: "Coefficients.lean"
+checked_engine: "lean4-wasm 0.0.0, Lean 4.28.0-pre, commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981"
+native_recheck_target: "leanprover/lean4:v4.34.1"
+native_recheck_status: "pending"
+mathlib: "not used"
+declarations:
+  - PlaquetteGap.threePhysical
+  - PlaquetteGap.fourPhysical
+  - PlaquetteGap.threeOdd
+  - PlaquetteGap.fourOdd
+proof_method: "unfold and decide"
+excluded:
+  - "Equivalence of the spectral problem and the claims of the manuscript"
+  - "Rotor estimates, variational principles, gauge reduction and stability"
+  - "The passage from the four rows of integers to the continuous bounds"
+  - "Continuum Yang-Mills theory"

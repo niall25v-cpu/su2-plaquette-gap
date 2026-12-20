@@ -1,0 +1,30 @@
+Z3 5.5.0
+ordering B > A unsat
+ordering 2B > R+A unsat
+small t unsat
+small u unsat
+node factor unsat
+3 physical small unsat
+3 physical support D unsat
+3 physical support S5 unsat
+3 physical support S3 unsat
+3 physical root upper unsat
+3 physical large unsat
+3 odd small unsat
+3 odd support D unsat
+3 odd support S5 unsat
+3 odd support S3 unsat
+3 odd root upper unsat
+3 odd large unsat
+4 physical small unsat
+4 physical support D unsat
+4 physical support S5 unsat
+4 physical support S3 unsat
+4 physical root upper unsat
+4 physical large unsat
+4 odd small unsat
+4 odd support D unsat
+4 odd support S5 unsat
+4 odd support S3 unsat
+4 odd root upper unsat
+4 odd large unsat

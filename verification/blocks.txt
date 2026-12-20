@@ -1,0 +1,2 @@
+Touching plaquettes by link overlap [(1, 20), (2, 8), (4, 4)]
+Four-edge trails by (block cover size, closed) [((32, True), 4), ((33, False), 24), ((34, False), 36), ((36, False), 48), ((38, False), 12), ((40, False), 1)]

@@ -1,0 +1,2 @@
+Electric operator verified on the triple product. Energy = 15/2.
+Two-branch posterior variance identity verified.

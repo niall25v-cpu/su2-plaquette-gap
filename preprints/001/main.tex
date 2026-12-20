@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\definecolor{ink}{HTML}{172B34}
+\definecolor{accent}{HTML}{884124}
+\hypersetup{allcolors=accent,pdftitle={Spectral bounds for SU(2) plaquettes sharing one link},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textcolor{ink}{\small\scshape Spectral bounds for SU(2) plaquettes}}
+\fancyhead[R]{\small\textcolor{accent}{Research draft 0.1}}
+\fancyfoot[L]{\small\textcolor{ink}{20 December 2026}}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\providecommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\lam}{\lambda}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textcolor{accent}{\scshape Mathematical physics \quad / \quad Research draft 0.1}}\\[1em]
+{\LARGE\bfseries Spectral bounds for $\SU$ plaquettes\\[3pt] sharing one link}\\[.7em]
+{\normalsize 20 December 2026}
+\end{center}
+\begin{abstract}
+We derive explicit lower bounds for the spectral gap of an untruncated
+Hamiltonian lattice gauge model on three or four squares meeting at
+one edge. The bounds are uniform in the nonnegative magnetic coefficient
+when the electric coefficient is fixed. A larger bound holds for a sector
+detected by the handedness of three loop holonomies. The proof combines
+a radial comparison with the angular selection rule imposed by Gauss' law.
+A product-state stability theorem then gives a volume-independent gap on
+a periodic cubic lattice with two different plaquette coefficients, provided
+the coefficient outside disjoint four-plaquette groups is small.
+For the homogeneous model we derive a conditional estimate and give a separate counterexample to an inference from pair data. The continuum mass gap remains unresolved here.
+\end{abstract}
+
+\section{The model and the result}
+Each of $p$ squares consists of a common link $e$ from $A$ to $B$ and
+one of $p$ otherwise disjoint paths of length three. This graph is called
+a book. Only the indicated squares enter the magnetic energy.
+Use unit mass Haar measure on each link, and restrict to invariance under
+independent gauge rotations at every vertex. Write
+\begin{equation}\label{ham}
+ H_p(\lambda)=\sum_{l} C_l+\lambda\sum_{i=1}^p(1-x_i),
+ \qquad C_l=-\tfrac14\Delta_{S^3,l},\qquad
+ x_i=\tfrac12\tr U_i .
+\end{equation}
+Here $U_i$ is the holonomy around page $i$, $S^3$ has radius one, and
+the spin $j$ eigenvalue of $C_l$ is $j(j+1)$. We use electric energy units throughout \cite{KS}.
+\begin{center}
+\includegraphics[width=.92\linewidth]{books.pdf}\\[-1pt]
+{\small\itshape Each three-link path closes through the same highlighted link.}
+\end{center}
+\begin{theorem}\label{main}
+For $\lambda\ge0$ let $E_0,E_1$ be the first two physical energies, counting
+multiplicity. Let $E_-$ denote the lowest energy odd under simultaneous
+inversion of the based holonomies. The following strict lower bounds hold.
+\end{theorem}
+\vspace{-5pt}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Pages & Full physical gap $E_1-E_0$ & Odd sector $E_--E_0$\\
+\midrule
+3 & $>11/10$ & $>6$\\
+4 & $>3/10$ & $>11/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The large-volume application is in Section~6. Priority remains to be checked.
+
+\newpage
+\section{What the pair measurements miss}
+Write $P_i$ for the product along the $i$th three-link path from $A$ to
+$B$ and $g$ for the common link. Then $U_i=P_i g^{-1}$.
+Gauge rotations at internal vertices remove the two intermediate
+coordinates of each path. Rotations at $B$ remove $g$ and the remaining
+rotation at $A$ conjugates all $U_i$ together. Product Haar measure pushes
+forward to product Haar measure, as one sees by conditioning on $g$.
+Thus the physical space is
+\[
+ \HH_p=L^2(\SU^p)^{\mathrm{Ad}\,\SU}.
+\]
+In particular, counting all link angles as freely distinguishable would
+overcount physical directions.
+
+\paragraph{Handedness.}
+Use unit quaternions $U_i=(x_i,\mathbf v_i)$, with
+$x_i^2+|\mathbf v_i|^2=1$. Conjugation acts by a common proper rotation.
+Each pair trace $\tfrac12\tr(U_iU_j^{-1})$ equals
+$x_ix_j+\mathbf v_i\cdot\mathbf v_j$. The single and pair traces give the
+Gram matrix, which determines the square of
+\[
+ \tau_{ijk}=\mathbf v_i\cdot(\mathbf v_j\times\mathbf v_k).
+\]
+Its sign can change while all these traces stay fixed. For example, take
+three pure imaginary unit quaternions along an orthonormal frame and
+then reverse all three. Any one vector or pair can be so reversed by
+a proper rotation. The full frame cannot. This is the discrete sign
+information familiar from the $\SU$ Mandelstam constraints
+\cite{Watson}. We use it to single out an energy sector.
+
+\paragraph{Electric energy on the quotient.}
+Set $L_i^a f=\frac{d}{ds}|_0 f(\ldots,e^{sT_a}U_i,\ldots)$ and define
+$R_i^a$ by right multiplication, with $T_a$ equal to the three imaginary
+quaternion units divided by two. Then $C_i=-\sum_a(R_i^a)^2$.
+By bi-invariance, each of the three private links on page $i$ contributes
+$C_i$. Under $g\mapsto e^{sT_a}g$ every $U_i$ is multiplied on the right
+by $e^{-sT_a}$. Consequently, on the invariant space,
+\begin{align}
+ H_p &= D+Q, &
+ D &= \sum_i h_i,\qquad h_i=3C_i+\lam(1-x_i),\label{reduced}\\
+ Q &=-\sum_a\big(\textstyle\sum_i R_i^a\big)^2\ge0 . \nonumber
+\end{align}
+This argument uses only the link Laplacian and the graph. See \cite{GKB} for a general treatment.
+
+Inversion $\mathcal I f(U)=f(U_1^{-1},\ldots,U_p^{-1})$ commutes with
+$D$ and exchanges the right and left total Casimirs. On invariant
+functions the sums of left and right generators agree for each $a$.
+Their squares agree there too since left and right actions commute.
+Hence $Q$ preserves inversion parity. The function $\tau_{123}$ is a
+nonzero odd vector. All operators here are understood through their
+closed quadratic forms. Compactness and ellipticity on the underlying
+compact product give discrete spectrum. The real bounded potential
+preserves positivity improvement of the heat semigroup, so the unrestricted ground state is
+unique and strictly positive. It is invariant by gauge symmetry, and its
+physical representative is even.
+
+\newpage
+\section{One-loop estimates}
+In coordinates $(x,\sqrt{1-x^2}\,\omega)$ on $S^3$ with $\omega\in S^2$,
+the radial measure is proportional to $\sqrt{1-x^2}\dd x$.
+After decomposition into ordinary spherical harmonics of degree $\ell$
+on $S^2$, the operator $h=3C+\lambda(1-x)$ becomes
+\begin{equation}\label{rad}
+ h_\ell=\tfrac34\left[-(1-x^2)\partial_x^2+3x\partial_x+
+ \frac{\ell(\ell+1)}{1-x^2}\right]+\lambda(1-x).
+\end{equation}
+Let $u,t\ge0$ solve $2u^2+3u=2t^2+5t=4\lambda/3$. Put
+\[
+ d=\frac{4t}{3+\sqrt{9+16t^2}},\qquad
+ A=\tfrac94u,\quad B=\tfrac34(3+5t),\quad R=B+\tfrac32td .
+\]
+Here $A,B$ denote scalar estimates, distinct from the vertex labels in
+the figure. We have $0\le d<1$ and $3d=2t(1-d^2)$.
+
+\begin{lemma}\label{rotor}
+The bottom of channel $\ell=0$ is at least $A$. Its second eigenvalue
+is at least $R$. Every channel with $\ell\ge1$ has bottom at least $B$.
+\end{lemma}
+\begin{proof}
+For a positive comparison function $g$, integration by parts gives
+\begin{equation}\label{ground}
+ \langle f,h_\ell f\rangle-\int \frac{h_\ell g}{g}|f|^2\dd\mu
+ =\tfrac34\int(1-x^2)g^2 |(f/g)'|^2\dd\mu ,
+\end{equation}
+where $\mu$ is the radial measure. First use compactly supported test
+functions in the open interval. Direct differentiation gives
+\begin{align*}
+ \frac{h_0 e^{ux}}{e^{ux}} &= A+\tfrac34 u^2(1-x)^2,\\
+ \frac{h_1(\sqrt{1-x^2}\,e^{tx})}{\sqrt{1-x^2}\,e^{tx}}
+ &= B+\tfrac34 t^2(1-x)^2 .
+\end{align*}
+This proves the first and third bounds, since the angular potential
+increases with $\ell$. For the second bound use $g=(x-d)e^{tx}$, with
+its sign chosen separately on each side of $d$. The apparently singular
+factor cancels because
+\[
+ \frac{3x-2t(1-x^2)}{x-d}=3+2t(x+d).
+\]
+Thus $h_0g/g=R+\tfrac34 t^2(1-x)^2$ away from $d$.
+On the radial form domain, $f(d)=0$ is a single continuous linear
+condition by local one-dimensional Sobolev control. Applying
+\eqref{ground} on the two subintervals gives the bound $R$ on this
+codimension-one space. The min--max principle yields the claim.
+
+For clarity, the endpoint extensions in this calculation use the
+regular sphere form. Smooth harmonic components are bounded at the
+poles. Cutting them off in an $x$-interval of width $\epsilon$ at each
+pole costs $O(\sqrt\epsilon)$ in derivative energy because the derivative
+weight is $(1-x^2)^{3/2}$. At the interior zero one uses density in the
+zero-trace $H^1$ space on each side. Closure gives the stated inequalities.
+\end{proof}
+
+\newpage
+\section{From the rotor to the physical spectrum}
+\begin{lemma}\label{env}
+Define
+\[
+ U(\lambda)=\begin{cases}
+ \lambda,&0\le\lambda\le9/8,\\
+ 3\sqrt{\lambda/2}-9/8,&\lambda\ge9/8.
+ \end{cases}
+\]
+The eigenvalues of \eqref{ham} satisfy
+\begin{equation}\label{envineq}
+ E_0\le pU,\qquad E_1\ge R+(p-1)A,\qquad E_-\ge3B+(p-3)A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, a constant trial function gives $E_0\le p\lambda$. For the
+other bound take the product of normalised copies of $e^{sx}$, $s>0$.
+This is a gauge singlet. Terms between different pages in the
+expectation of $Q$ vanish because each real normalised factor
+has zero mean pairing with a skew derivative. Thus the energy per
+page is the expectation of $4C+\lambda(1-x)$.
+
+Let $m$ be the mean of $x$ in the probability measure proportional to
+$e^{2sx}\sqrt{1-x^2}\dd x$. Integration of the derivative of
+$e^{2sx}(1-x^2)^{3/2}$ yields
+$2s\E(1-x^2)=3m$. The energy per page therefore equals
+\[
+ s^2\E(1-x^2)+\lambda(1-m)=\tfrac32s+(\lambda-\tfrac32s)(1-m).
+\]
+The law of $1-x$ is a gamma law of shape $3/2$ and rate $2s$ reweighted
+by the nonincreasing function $y\mapsto\sqrt{(2-y)_+}$. The covariance
+of an increasing and a decreasing function is nonpositive, by integrating
+their pairwise differences against two independent copies. Hence
+$1-m\le3/(4s)$. Setting $s=\sqrt{\lambda/2}$ for $\lambda\ge9/8$ gives
+$\lambda-3s/2\ge0$ and proves the upper bound.
+
+For the lower estimates discard $Q\ge0$ in the min--max principle.
+The product operator $D$ preserves each tuple of angular degrees.
+In the all-radial sector, exclude just the product of the individual
+radial ground states. By Lemma~\ref{rotor} the remaining spectrum
+there is at least $R+(p-1)A$. This orthogonality condition is to
+the comparison operator's ground state, which suffices by min--max.
+
+A simultaneous rotation singlet with nonzero angular degrees needs at
+least two such degrees. Its energy for $D$ is at least $2B+(p-2)A$.
+Indeed $0\le u-t=2t/(2u+2t+3)<1/2$, so $B>A$ and
+\[
+ 2B-R-A=\tfrac34\big[3+(5-2d)t-3u\big]>0 .
+\]
+This proves the $E_1$ estimate. Inversion acts by
+$(-1)^{\sum_i\ell_i}$. With exactly two nontrivial angular factors a
+singlet requires the degrees to be equal by the rotation addition
+rule. Its parity is even. An odd singlet therefore uses at least
+three nonzero angular degrees, proving the last bound.
+\end{proof}
+
+\noindent
+Only $D$ must preserve the individual degrees. The shared-link energy
+can mix them, which is why the comparison is made at the level of forms.
+
+\newpage
+\section{Rational certificates for all magnetic coefficients}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $0\le\lambda\le9/8$, substitution into the increasing quadratics
+defining $u,t$ yields $u\ge\lambda/3$ and $t\ge2\lambda/9$. Use $R\ge B$
+in \eqref{envineq}. The physical and odd gaps are bounded below by
+\[
+ \frac94+\frac{1-3p}{12}\lambda,\qquad
+ \frac{27}4+\frac{1-p}4\lambda,
+\]
+respectively. Both reach their minimum in this interval at $9/8$.
+
+For $\lambda\ge9/8$ put $X=\sqrt{32\lambda/3}$, $S_j=\sqrt{j^2+X^2}$
+and $W=\sqrt{9+16t^2}$. Then
+\[
+ 4t=S_5-5,\quad 4u=S_3-3,\quad 2td=(W-3)/2,\quad
+ U=(3\sqrt3 X-9)/8 .
+\]
+For any nonnegative pairs $(a,b),(c,r),(e,f)$ of Euclidean norm at
+most one, Cauchy--Schwarz gives
+\[
+ W\ge3a+4bt,\quad S_5\ge5c+rX,\quad S_3\ge3e+fX .
+\]
+Substitution into \eqref{envineq} yields a gap of at least
+$\frac3{16}[I+(J-2p\sqrt3)X]$. For the physical bound take $k=5+2b$
+and use
+\begin{align*}
+ I&=6+6a+6p+5k(c-1)+9(p-1)(e-1),&
+ J&=kr+3(p-1)f .
+\end{align*}
+For the odd bound use
+\[
+ I=75c+9(p-3)e-12-3p,\qquad J=15r+3(p-3)f .
+\]
+The six support coefficients in the table are in thousandths.
+The last column is the actual intercept, with no scale factor omitted.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$p$&Sector&$a$&$b$&$c$&$r$&$e$&$f$&$3I/16$\\
+\midrule
+3&Physical&714&700&620&784&435&900&$8931/8000$\\
+4&Physical&600&800&557&830&361&932&$81/250$\\
+3&Odd&0&0&720&693&0&0&$99/16$\\
+4&Odd&0&0&638&770&638&770&$11097/2000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the three squared norms are at most one, $J>0$ and
+$J^2>12p^2$. The intercept already exceeds the claimed bound.
+These rational comparisons complete the proof.
+\end{proof}
+
+\paragraph{A check at zero magnetic coefficient.}
+Each nontrivial physical electric spin network contains a cycle since a
+vertex with just one nontrivial edge has no singlet. The shortest cycle
+has four edges. The function $\tr U_1$ realises energy
+$4(3/4)=3$, so the exact physical gap at zero is $3$ on both graphs.
+For a specific odd mode with $p=3$, the function $\tau_{123}$
+has electric energy $15/2$. It is linear in each of the three
+quaternions, giving a private-link contribution $3\cdot3\cdot3/4$.
+Under common right multiplication by a unit quaternion $q$, the
+triple product is, up to a fixed sign, the determinant of the
+four real columns $1,U_1 q,U_2 q,U_3 q$. Right multiplication by
+$q^{-1}$ preserves four-dimensional orientation, changing these columns
+to $q^{-1},U_1,U_2,U_3$. The determinant is linear in the components
+of $q$, hence the shared Casimir contributes $3/4$.
+
+\newpage
+\section{A periodic lattice with two plaquette coefficients}
+The next argument gives an interacting example of arbitrary size. A bound
+confined to the isolated singlet space would be insufficient because
+adjacent cells can carry compensating boundary charges.
+
+\begin{lemma}\label{charged}
+On all link functions of the four-page book, before imposing any Gauss
+constraint, the gap of \eqref{ham} is at least $\delta=3/20$.
+\end{lemma}
+\begin{proof}
+Let $\phi>0$ be the normalised invariant ground state and write $F=\phi f$.
+With $X_l^a$ the normalised skew derivatives on the links, the ground
+state transform gives
+\[
+ \langle F,(H_4-E_0)F\rangle=\sum_{l,a}\|\phi X_l^a f\|_2^2.
+\]
+For each vertex $v$, the gauge derivative $G_v^a$ is a signed sum of
+$d_v\le5$ such derivatives, using left or right actions as appropriate.
+The two derivative frames have equal pointwise squared norm. Since
+$G_v^a\phi=0$, Cauchy--Schwarz gives
+\[
+ \sum_a\|G_v^a F\|_2^2 \le d_v\langle F,(H_4-E_0)F\rangle .
+\]
+In a sector of nonzero spin at $v$ the left side is at least
+$3\|F\|_2^2/4$. Decompose under the product of vertex gauge groups.
+Each nonsinglet sector has such a vertex. In the remaining singlet sector
+use Theorem~\ref{main}. Smooth functions suffice by form density.
+\end{proof}
+
+\begin{corollary}\label{volume}
+On a periodic three-dimensional cubic spatial lattice of side $3L$,
+$L\ge3$, assign the three positively oriented outgoing links of every
+site to its $3\times3\times3$ cell. In each cell choose the vertical
+link from local coordinate $(1,1,1)$ to $(1,1,2)$. Give the four
+plaquettes incident to that link coefficient $\lambda\ge0$, and all other
+plaquettes coefficient $\eta\ge0$. With unit electric coefficient there
+exists $\eta_*>0$, independent of $\lambda$ and $L$, such that for fixed
+$\lambda$ and $\eta<\eta_*$ the physical gap has a positive lower bound
+independent of $L$.
+\end{corollary}
+\begin{proof}
+Work first on the unrestricted tensor product. Of the 81 links owned
+by a cell, 13 form the book and 68 are free at $\eta=0$. Its cell
+Hamiltonian $K_z$, shifted to ground energy zero, has a simple ground
+state and gap at least $\delta$ by Lemma~\ref{charged} and the free-link
+gap $3/4$. For $D_0=\{0,1\}^3$ set $h_z=\delta^{-1}\sum_{w\in z+D_0}K_w$.
+These operators have a product spectral decomposition and local gap
+at least one. Their sum is $8/\delta$ times the shifted unperturbed
+Hamiltonian. Each cell owns 77 further plaquettes by lower corner.
+Their links lie in cells $z+D_0$. Removing constants, their scaled
+perturbation has operator norm at most $8\cdot77\eta/\delta$.
+
+Yarotsky's Theorem 1 \cite{Yar} allows infinite-dimensional cell spaces
+and unbounded diagonal local terms. Its condition (2) holds with relative
+coefficient zero and norm bound $8\cdot77\eta/\delta$. With its
+smallness constant $\beta_*$ for dimension three and range $D_0$, take
+$\eta_*=\beta_*\delta/(8\cdot77)$. After undoing the scale the theorem
+gives a positive volume-independent gap. Positivity and uniqueness
+on the compact link space again put the ground state in the gauge
+singlet sector. Restricting to that sector cannot decrease the gap.
+\end{proof}
+
+\newpage
+\section{The missing estimate for the homogeneous system}
+In the corollary, only four of every 81 plaquettes may have arbitrarily
+large coefficient. The diagonal $\eta=\lambda$ reaches just a small
+interval by this reasoning. A volume bound for that interval does
+not control removal of the lattice spacing. We give a precise possible
+next target to distinguish this issue from the local spectral problem.
+
+On a periodic cube of side $M\ge7$ give each square coefficient $\lambda$ and let $\mu=\phi^2\dd U$
+be the full ground-state probability measure with normalised positive eigenfunction $\phi$. For each link $e$,
+let $B_e$ be the 13 links of its four incident squares. Write
+$V_e(f)=\E_\mu\operatorname{Var}_\mu(f\mid U_{B_e^c})$. Set
+$\mathcal E_e(f)=\sum_{l\in B_e,a}\int |X_l^a f|^2\dd\mu$.
+\begin{proposition}\label{bulk}
+Suppose that for smooth gauge-invariant $f$ one has
+\begin{equation}\label{target}
+ \mathcal E_e(f)\ge b V_e(f)\quad (\text{every }e),\qquad
+ \sum_e V_e(f)\ge q\operatorname{Var}_\mu(f)
+\end{equation}
+with $b,q>0$. The physical gap is at least $bq/13$.
+\end{proposition}
+\begin{proof}
+Every link occurs in its own block and in twelve others, three for
+each incident square. Summing the inequalities and using the ground
+state transform proves the claim by the Rayleigh quotient.
+\end{proof}
+
+\begin{lemma}\label{cond}
+For a homogeneous cubic torus of side $M\ge7$, the first inequality
+in \eqref{target} holds for every $s>0$ with
+\[
+ b=\tfrac34 e^{-128\lambda s}(m_s/M_s)^{26}>0.
+\]
+Here $m_s,M_s$ are the minimum and maximum of the one-link heat kernel
+of $e^{-sC}$ relative to Haar measure. The bound is independent of $M$.
+\end{lemma}
+\begin{proof}
+Exactly 32 squares touch $B_e$. Four are the pages, eight join
+perpendicular outer spokes at the two ends of the central link, and
+twenty meet just one link. Indeed the 52 link-face incidences split as
+$4\cdot4+8\cdot2+20$. The count is also checked in the accompanying
+finite enumeration. Write $H=K_{B_e}+H_{\rm out}+V$ where $K_{B_e}$
+is the block electric energy, $H_{\rm out}$ acts only on the exterior
+and $0\le V\le64\lambda$ comprises all touching squares.
+Let $T_s=e^{-sK_{B_e}}\otimes e^{-sH_{\rm out}}$.
+Positivity preservation and the product formula for a bounded potential
+give the following pointwise comparison on nonnegative functions.
+\[
+ e^{-64\lambda s}T_s\phi\le e^{-sH}\phi=e^{-sE_0}\phi\le T_s\phi .
+\]
+To see this, bound each multiplication by $e^{-sV/n}$ in the product
+formula between $e^{-64\lambda s/n}$ and one, then take the strong
+limit. The closed positive cone preserves the inequalities. The block
+kernel is a product of 13 strictly positive continuous kernels. At fixed
+exterior the ratio of the largest to smallest value of $\phi$ over
+block coordinates is therefore at most
+$e^{64\lambda s}(M_s/m_s)^{13}$. The conditional density ratio is bounded
+by its square. Product Haar measure has Poincar\'e constant $4/3$ for
+the block electric form. Comparing the variance via its infimum over
+constants and the gradient via its integral loses at most this density
+ratio. Average over the exterior to conclude.
+\end{proof}
+
+\newpage
+\subsection*{An exact test at $\lambda=0$}
+Write $q_M(\lambda)$ for the best constant in the second inequality
+of \eqref{target} on physical functions. At zero magnetic coefficient the
+ground measure is product Haar and
+\begin{equation}\label{haar}
+ q_M(0)=32\qquad(M\ge7).
+\end{equation}
+Indeed, in the Peter--Weyl basis the conditional average over a block
+deletes exactly the components whose nontrivial link support $S$
+meets that block. Thus each squared coefficient in the variance is
+counted once per touching block. Block membership is symmetric in two
+links. The multiplicity is therefore $|\bigcup_{l\in S} B_l|$.
+
+A nonconstant singlet support contains a cycle and hence a trail of four
+distinct edges. Fix the first oriented edge along the positive first
+axis by symmetry. Each following step has five non-reversing choices.
+No repeated edge is possible in four such steps on this lattice.
+Form a block by taking its central edge and the other edges of the four
+squares incident on it. Unioning these blocks for the four edges yields
+the following complete enumeration, implemented in \texttt{checks/blocks.py}.
+All coordinates span at most six steps, so side $M\ge7$ suffices.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Number of touching blocks&32&33&34&36&38&40\\
+Number of trails&4&24&36&48&12&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+An elementary plaquette trace attains 32, proving \eqref{haar}.
+
+\paragraph{How to reproduce the count.}
+For an unoriented link $l=\{v,w\}$ build the set containing $l$ and
+the edges
+\[
+ \{v,v+h\},\quad\{w,w+h\},\quad\{v+h,w+h\}
+\]
+for each of the four signed coordinate unit vectors $h$ perpendicular to
+$w-v$. Start the path at $0,e_1$. For each of the remaining three steps,
+choose any signed coordinate unit vector except the reverse of the
+preceding step. Take set union over the four links and increment the
+counter indexed by the resulting cardinality. This counts
+$5^3=125$ trials. No probabilities enter the enumeration.
+
+\paragraph{What the constants imply.}
+At $\lambda=0$, product Haar gives $b=3/4$. The bound from
+Proposition~\ref{bulk} is then $(3/4)\cdot32/13=24/13$, below the
+true gap $3$. This loss occurs because the local conditional estimate
+allows charged block functions. The larger value $q_M(0)=32$ reflects
+the cycle constraint on physical fluctuations. Without the singlet
+restriction the best constant would be $13$, attained on a single
+nonconstant link coordinate.
+
+\paragraph{The unresolved step.}
+At positive $\lambda$ the ground measure couples the blocks and the
+orthogonal count no longer applies. Even with the first inequality of
+\eqref{target}, a fluctuation spread over a growing volume could make
+$q_M(\lambda)$ small. A useful next problem is to estimate this quantity
+for the interacting, homogeneous theory without a volume-dependent
+comparison to product Haar measure.
+
+\newpage
+\section{Why local gaps and pair data do not suffice}
+Here is a stress test for the missing estimate. We change the probability
+law, keeping the gauge group and the link derivatives. This example is
+\emph{not} asserted to be the vacuum of the Wilson Hamiltonian.
+
+\begin{proposition}\label{mixture}
+There are smooth, positive gauge-invariant densities on growing tori
+with a size-independent conditional gap on every $B_e$ and independent
+Haar marginals on every pair of selected plaquette holonomies, for
+which both $q_M$ and the full physical Poincar\'e gap tend to zero.
+\end{proposition}
+\begin{proof}
+Take $M$ divisible by six. Choose $3N$ link-disjoint plaquettes with
+$N$ proportional to $M^3$, for instance one horizontal square per
+$3^3$ cell, and group them in triples. Denote their normalised traces
+by $x_{ji}$ and set $Y_j=x_{j1}x_{j2}x_{j3}$. Under product Haar
+measure $\nu$ these traces are independent, centred and have second
+moment $1/4$. For $0<\rho<1$ take an equiprobable sign $\sigma$ and set
+\[
+ h_\sigma=\prod_{j=1}^N(1+\sigma\rho Y_j),\quad
+ h=\tfrac12(h_++h_-),\qquad \mu=h\nu .
+\]
+Each branch is normalised. Integrating out a missing member of a
+triple removes its factor, proving the pair assertion. A block meets
+at most 13 triples, so the conditional density ratio is at most
+$[(1+\rho)/(1-\rho)]^{13}$, even after mixing. Haar comparison as
+in Lemma~\ref{cond} gives the conditional gap.
+
+Let $f=\E[\sigma\mid U]=(h_+-h_-)/(h_++h_-)$ and write
+$A_*=\E_\nu\sqrt{1-\rho^2Y_1^2}<1$. Independence and the inequality
+between harmonic and geometric means give
+\[
+ \E_\mu(1-f^2)=\int\frac{2h_+h_-}{h_++h_-}\dd\nu
+ \le\int\sqrt{h_+h_-}\dd\nu=A_*^N.
+\]
+Since $\E_\mu f=0$, its variance is at least $1-A_*^N$. The exterior of
+a block contains at least $N-13$ intact triples. Conditioning on just
+these triples gives mean posterior variance at most $A_*^{N-13}$ by
+the same estimate. More information can only reduce this mean.
+Conditional variance decomposition therefore gives
+$V_e(f)\le A_*^{N-13}$, hence
+$q_M\le3M^3 A_*^{N-13}/(1-A_*^N)$.
+
+Finally $f=\tanh(\sum_j\operatorname{arctanh}(\rho Y_j))$.
+Each link differentiates at most one triple. For any of its twelve
+links, $\sum_a|X_l^aY_j|^2\le1/4$ since the trace coordinate is a unit
+coordinate on $S^3$ and the link frame has scale $1/2$. Thus
+\[
+ \sum_{l,a}\int|X_l^a f|^2\dd\mu
+ \le3N\left(\frac{\rho}{1-\rho^2}\right)^2 A_*^N .
+\]
+The physical Rayleigh quotient tends to zero. The associated
+Schr\"odinger operator is $K-(K\sqrt h)/\sqrt h$ with
+$K=\sum_l C_l$, the quotient acting by multiplication.
+Its potential can be nonlocal. This distinction matters for Yang--Mills.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+\paragraph{Continuum question.}
+If $a$ is the spacing and $k(a)$ converts the chosen energy unit to
+physical units, the route in Proposition~\ref{bulk} needs a lower bound
+on $k(a)b(a,M)q_M(\lambda(a))/13$ that stays positive in the required
+limit. The estimate in Lemma~\ref{cond} can deteriorate rapidly with
+$\lambda$. Since $q_M$ is a sum of conditional variances, it is a
+different quantity from the energy gap. Establishing its size may itself
+be a difficult long-distance problem. A proof would still have to
+identify a nontrivial continuum vacuum theory and pass the bound to
+its Hamiltonian. The official statement \cite{JW} addresses every
+compact simple gauge group. This note treats only $\SU$.
+
+\paragraph{Relation to the motivating question.}
+The invariant $\tau$ illustrates how a collective degree of freedom can
+survive after all single and pair traces have been specified. Its energy
+estimate concerns an inversion-odd subspace, not every excitation.
+The separate radial estimate is essential for the full gap.
+The inversion symmetry used here is specific to the book calculation.
+Proposition~\ref{mixture} shows how a collective variable can instead become very slow. The quantum calculation uses no oscillator relaxation rate.
+
+\paragraph{Status of the argument.}
+The finite graph calculation and the application of \cite{Yar} are
+proposed proofs for review. The supplementary code checks the scalar
+estimates, the differential identities and small finite enumerations.
+The Lean file checks only the rational coefficient comparisons in
+Section~5. It does not verify the operator arguments. No independent
+referee report or priority claim is implied. A related preprint
+\cite{Strinz} treats a different periodic ladder geometry.
+
+\paragraph{Provenance.}
+An AI assistant developed the mathematical argument, wrote the draft
+and produced the checks in response to the researcher's questions
+about collective modes and the mass gap. This unsigned working copy
+is intended for mathematical review. No institutional affiliation or
+author endorsement is implied.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{JW} A. Jaffe and E. Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills theory},
+Clay Mathematics Institute, official problem description, pp.~5--6.
+\bibitem{KS} J. Kogut and L. Susskind,
+\href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories},
+Phys. Rev. D \textbf{11} (1975), 395--408.
+\bibitem{Watson} N. J. Watson,
+\href{https://arxiv.org/abs/hep-th/9311126}{Solution of the $\SU$ Mandelstam constraints},
+arXiv:hep-th/9311126, especially equations (16)--(18).
+\bibitem{GKB} D. M. Grabowska, C. F. Kane and C. W. Bauer,
+\href{https://arxiv.org/abs/2409.10610}{A fully gauge-fixed $\SU$ Hamiltonian for quantum simulations},
+arXiv:2409.10610 (2024).
+\bibitem{Yar} D. A. Yarotsky,
+\href{https://arxiv.org/abs/math-ph/0412040}{Ground states in relatively bounded quantum perturbations of classical lattice systems},
+arXiv:math-ph/0412040, Theorem 1 and conditions (1)--(2).
+\bibitem{Strinz} W. Strinz,
+\href{https://hexagonmath.org/pdf/2611.01036v1}{A uniform spectral gap and winding-flux tension on the $\SU$ plaquette ladder},
+Hexagon preprint 2611.01036v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
