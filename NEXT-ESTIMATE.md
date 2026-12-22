@@ -30,6 +30,18 @@ The supremum includes all finite durations, all allowed box sizes, all frozen di
 
 **A test of proposed proofs.** The perimeter observable in Proposition 1 of 003 is unchanged by resampling the common link. Any claim that every nonconstant function of two overlapping trace histories pays a positive cost at that link fails this example. [Draft 002](preprints/002/Transport-and-Resampling.pdf) controls an angular bias in a prescribed frame. It does not remove this scalar example.
 
+## What the scalar bounds exclude
+
+[Draft 004, Sections 17–18](preprints/004/Scalar-Relationships.pdf) puts a restriction on any sequence reaching the threshold above. Write $Y_u=e^{-uB_S/2} W$, $K(u)=\|Y_u\|^2$ and $I(s)=\mathcal N_s(W)^2$ for $W=G$ or $T_r$. Average over $u\ge s$ with density $K(u)/I(s)$. If $I(s)\ge cLA>0$ and $s=s_L$, the mean normalised resampling energy is
+
+$$
+\frac{K(s)}{I(s)}\le\frac{3\log L}{s}+\frac{6}{cL^2}.
+$$
+
+For a group of route products with at least $m$ privately selected links each, the selected links being conditionally independent as a whole, the mean squared total variation change under their joint conditional redraw is at most $24/(\varepsilon^2 m)$ times that bound. Here $\varepsilon$ is the two-sided Haar comparison constant of 004. The observer may read all other histories. For a single time there are also bounds relative to the original ensemble on networks of sufficiently large girth.
+
+An important remaining term for a test $f$ and a redraw $P_J$ is the change in $P_J f$ under the squared weight. The sign example in Sections 15–16 shows that a large number of weak observations can share a predictor in an auxiliary model. A proof for the homogeneous Wilson Hamiltonian needs an estimate on the actual signed shell sum over whole histories. The one-time parity result and the small change under redraw do not give such an estimate.
+
 ## Overlapping blocks at one physical time
 
 **Exploratory addendum to Section 7.** This is a sufficient criterion and a concrete way to attack the outstanding estimate. No bound on the required angles in the interacting Yang–Mills vacuum is claimed. The method adapts classical overlapping-block arguments, for example the bisection method discussed in [Toninelli's notes on kinetically constrained models](https://www.ceremade.dauphine.fr/~toninelli/KCM_springer_brief.pdf) and the broader [block factorisation literature](https://doi.org/10.1007/s00220-021-04237-1).

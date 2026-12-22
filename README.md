@@ -1,18 +1,33 @@
 # SU(2) plaquettes, transport and boundary correlations
 
-**Three AI-assisted research drafts · 22 December 2026 · open for mathematical review**
+**Four AI-assisted research drafts · 22 December 2026 · open for mathematical review**
 
-This project asks what it costs for many local observations to retain a common signal. The first paper studies a quantum Hamiltonian on small graphs. The two follow-ups measure what survives a random update of complete link histories. **The physical gap of the homogeneous model at arbitrary coupling and the continuum Yang–Mills problem remain open here.**
+This project asks what it costs for many local observations to retain a common signal. The first paper studies a quantum Hamiltonian on small graphs. Drafts 002–004 study conditional updates of link histories. The fourth also derives physical energy bounds for specified scalar measurements. **The physical gap of the homogeneous model at arbitrary coupling and the continuum Yang–Mills problem remain open here.**
 
 | Draft | Main question | What the draft gives |
 | --- | --- | --- |
 | [001 · Spectral bounds](preprints/001/SU2-Plaquette-Gaps.pdf) | How low can the first excitation be on three or four squares sharing a link? | Explicit bounds on isolated graphs and a perturbative application to a restricted lattice |
 | [002 · The cost of alignment](preprints/002/Transport-and-Resampling.pdf) | How much correlation can remain when transported directions are biased? | Matching orders for the energy and a prescribed-time exponent on graphs with polynomial ball growth |
 | [003 · Boundary correlations and scalar memory](preprints/003/Wilson-Boundary-Memory.pdf) | What can a scalar trace remember after directions lose alignment? | An exact path identity, a sufficient finite-size criterion and a necessary late correlation bound |
+| [004 · Scalar relationships](preprints/004/Scalar-Relationships.pdf) | Can one relation among loop magnitudes cost energy at every link? | A law for arbitrary scalar reports, matching physical energy bounds for a parity constraint and a test of what the surrounding data can predict |
 
 [Claims and checks](CONTENTS.md) · [Build and verification](VERIFICATION.md) · [Open estimates](NEXT-ESTIMATE.md) · [History](history.md)
 
-## Reading the new results
+## One relation among many magnitudes
+
+In [004, Sections 11–13](preprints/004/Scalar-Relationships.pdf), take $n$ edge-disjoint simple loops with $k$ links in total. Record whether the absolute half-trace of each loop lies above its Haar median. Require the bits to be uniform over all patterns of even parity. Any $n-1$ bits are independent and fair. Given them, the last is determined.
+
+At fixed finite lattice coefficient $a$, the draft gives matching bounds for the infimum of the physical energy over normalised gauge-invariant states orthogonal to the vacuum with this measured law.
+
+$$
+c_a k \le \inf_{\psi}\langle\psi,(H-E_0)\psi\rangle \le C_a k .
+$$
+
+There is only one bit of entropy missing compared with independent fair bits. Each link can randomise a required magnitude bit, which explains the cost. The lower estimate uses conditional variance and the ground-state equation. A smooth construction realises any prescribed joint bit law. The draft also bounds changes in arbitrary scalar relationships under conditional redraws, and explains why a change in the predictors themselves can survive.
+
+[Read the proof](preprints/004/main.tex) · [Check the parity construction](checks/004/check_parity.py) · [See the remaining issue](NEXT-ESTIMATE.md#what-the-scalar-bounds-exclude)
+
+## Reading the earlier results
 
 In **002**, transport the reports from $N$ vertices along a fixed tree. Each observer may inspect nearby tree edges within radius $b$ and all links off that tree. For graphs whose radius-$r$ balls contain order $r^h$ vertices, the proposed minimum resampling energy per squared norm for fixed angular bias has order
 
@@ -24,7 +39,7 @@ This uses a uniform conditional Haar component, a bounded dependency degree and 
 
 In **003**, the continuous traces of two adjacent squares determine the trace on their combined perimeter by quadratic covariation. That quantity survives a redraw of the common link. This explains why an angular bound alone cannot control every scalar fluctuation. Sections 6–11 isolate a time integral of conditional predictions from shells. The missing upper bound is stated in [the first open estimate](NEXT-ESTIMATE.md#scalar-predictions-from-shells).
 
-Neither new paper has undergone independent mathematical review or formal proof checking. The Lean files cover only the indicated arithmetic certificates in 001.
+The written proofs in 002–004 await independent mathematical review and formal checking. The Lean files cover only the indicated arithmetic certificates in 001.
 
 ## 001 · Spectral bounds for SU(2) plaquettes sharing one link
 
@@ -56,7 +71,7 @@ python3 checks/certificate.py
 python3 checks/blocks.py
 ```
 
-For the new drafts, run `make verify-resampling` in an environment with NumPy. For dependencies, the remaining checks and PDF builds, see [VERIFICATION.md](VERIFICATION.md). A reader can follow the proof on paper, including the support inequalities and the 125-trail enumeration. No numerical fit, training data or unreported simulation enters the bounds.
+For 002–004, run `make verify-resampling` in an environment with NumPy. For dependencies, the remaining checks and PDF builds, see [VERIFICATION.md](VERIFICATION.md). A reader can follow the proof on paper, including the support inequalities and the 125-trail enumeration. No numerical fit, training data or unreported simulation enters the bounds.
 
 ## Research context
 

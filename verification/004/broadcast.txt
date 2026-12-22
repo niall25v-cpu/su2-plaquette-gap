@@ -1,0 +1,11 @@
+quaternion loop mean and second moment: exact fractions for both signs, lengths 1 to 7
+radius-two half-trace energy / variance = 3/4 and temporal dot product passed
+depth 1: exact leaf pairs and loop variance passed for 4 noise configurations
+depth 2: exact leaf pairs and loop variance passed for 64 noise configurations
+depth 3: exact leaf pairs and loop variance passed for 16384 noise configurations
+sign comparison under a squared sum: fair marginals, agreement 13/17 from a baseline of 1/2
+g=  4, tree depth=  32: log10(rate upper bound)=-1.11272, agreement bias lower bound=0.37714889
+g= 16, tree depth= 128: log10(rate upper bound)=-3.84882, agreement bias lower bound=0.38271346
+g= 64, tree depth= 512: log10(rate upper bound)=-16.59941, agreement bias lower bound=0.38271605
+g=256, tree depth=2048: log10(rate upper bound)=-69.40793, agreement bias lower bound=0.38271605
+one-link Haar comparison: five smooth radial tilts by 256-node quadrature

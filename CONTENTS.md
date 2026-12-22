@@ -1,5 +1,19 @@
 # Manuscript and claim map
 
+## 004 · What does a scalar relationship cost?
+
+[Paper](preprints/004/Scalar-Relationships.pdf) · [LaTeX](preprints/004/main.tex) · [Checks](checks/004) · [Outputs](verification/004)
+
+| Location | Claim or construction | What to check |
+| --- | --- | --- |
+| §§1–2, Proposition 1 | Conditional change of any scalar under a block redraw | Keep the weighted marginal of the complement fixed. A bound on overlapping blocks needs the stated weights and block rates |
+| §§3–5, Lemma 2 and Theorem 3 | Simultaneous scalar comparisons across any number of route products | The posterior mark probabilities, the conditional square-root norm and tensorisation over the groups |
+| §§6–9, Theorem 5 and Proposition 7 | Which link sets can reveal a scalar, low-rate bounds and bias of a squared weight | Use two independent clock sequences for a multiplier. Count short paths and include every cycle |
+| §10, Theorem 8 | Physical trial-state energy for a prescribed network | The direction of the conditional Haar comparison, the midpoint limit at fixed volume and the restriction on the measured states |
+| §§11–13, Theorems 9–10 and Proposition 11 | Cost of a joint scalar law and matching energy order for uniform parity | Private links, Haar-balanced magnitude bits, simultaneous costs on disjoint links, centring and the supports of the smooth trial functions |
+| §§14–16 | A matching lifetime at a chosen time and an auxiliary model with many weak observations | The initial test can depend on the time. Auxiliary tree signs and frames are outside the pure Wilson model |
+| §§17–18 | Consequences for late boundary correlations | The time average uses the surviving squared norm. Single-time cancellation can fail for continuous traces |
+
 ## 002 · The cost of alignment under link resampling
 
 [Paper](preprints/002/Transport-and-Resampling.pdf) · [LaTeX](preprints/002/main.tex) · [Checks](checks/002) · [Outputs](verification/002)

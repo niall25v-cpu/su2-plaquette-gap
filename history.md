@@ -1,5 +1,10 @@
 # History
 
+## Draft 004 · 22 December 2026
+
+- Added [What does a scalar relationship cost?](preprints/004/Scalar-Relationships.pdf) with source. The draft treats arbitrary scalar reports, the physical cost of imposing one magnitude parity constraint and the distinction between a conditional redraw and a change of predictors.
+- Added four finite checks, their recorded outputs and the `paper-004` build. Extended `verify-resampling` and `resampling-papers`. Earlier manuscripts and Lean files are unchanged. The new derivations await independent review.
+
 ## Drafts 002 and 003 · 22 December 2026
 
 - Added [The cost of alignment under link resampling](preprints/002/Transport-and-Resampling.pdf). The graph estimate uses a fixed transport tree. A spectral projection gives a matching example for interacting laws in the stated class at each prescribed time.

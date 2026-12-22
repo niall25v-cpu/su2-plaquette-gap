@@ -1,0 +1,4 @@
+Haar magnitude median = 0.4039727533
+even parity, 2 through 10 bits: 2035 proper marginals uniform, every one-bit reset has TV 1/2
+three loops: all eight centred functions, both prescribed laws and both quadratures passed
+synthetic tilt only: even-parity Dirichlet quotients 288.064224 and 288.064267

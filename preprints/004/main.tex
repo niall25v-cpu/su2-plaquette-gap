@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=16pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,charter,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,tikz,fancyhdr,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172B34}
+\definecolor{accent}{HTML}{884124}
+\definecolor{teal}{HTML}{006560}
+\definecolor{pale}{HTML}{EDF5F3}
+\definecolor{light}{HTML}{BBCED0}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={What does a scalar relationship cost?},pdfauthor={AI-assisted research draft for independent review}}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\baselinestretch}{1.04}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Scalar information under link resampling}
+\fancyhead[R]{\small\sffamily\bfseries\color{accent}Research draft 004\quad / \quad v0.1}
+\fancyfoot[L]{\small\sffamily\color{ink}22 December 2026\quad / \quad AI-assisted draft for independent review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\mini}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxnote}[2]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt}\setlength{\parskip}{4pt}{\sffamily\bfseries\color{teal}#1\par}#2\end{minipage}}\endgroup\par}
+\newcommand{\tinytext}[1]{\par{\small\sffamily\color{teal}#1\par}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\bd}{\partial S}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{What does a scalar relationship cost?}{overview}
+{\small\sffamily\bfseries\color{accent}MATHEMATICAL PHYSICS\quad / \quad RESEARCH DRAFT 004\quad / \quad 22 DECEMBER 2026\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\raggedright What does a scalar relationship cost?\par}
+\vspace{5pt}
+
+Suppose $n$ loops report one bit each based only on the magnitude of their traces. Every collection of $n-1$ bits is independent and fair. The last bit is determined by the others. How much physical energy does it take to impose this one relation?
+
+\mini{One hidden bit of dependence}
+Use edge-disjoint simple loops with $k$ links in total. Split each magnitude at its Haar median and require the bits to have even parity, uniformly over allowed patterns. At each fixed finite Wilson coefficient $a$, we derive
+\[
+ \boxed{\displaystyle
+        c_a k\ \le\ \inf_{\psi}\ip\psi{(H-E_0)\psi}\ \le\ C_a k .}
+\]
+The infimum is over normalised gauge-invariant states orthogonal to the ground state with that measured law. The constants are independent of volume and loop count. A fixed nonzero parity bias also costs order $k$ for sufficiently large $k$. Sections~\ref{each}--\ref{realise} give the physical bounds and the construction.
+
+\mini{Arbitrary scalar relationships}
+Weight the path law by $Y^2/\E Y^2$. Its cost $\Lambda(Y)$ is the sum of mean conditional variances of $Y$ over active links, divided by $\E Y^2$. Total variation measures the greatest change seen by any scalar test taking values in $[0,1]$.
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.56cm]
+\foreach \k in {0,1,2}{
+\draw[line width=.9pt,light] (0,\k) -- (9,\k);
+\foreach \j in {0,...,8}{
+\ifodd\j \draw[teal,line width=2.5pt] (\j+.08,\k) -- (\j+.92,\k);\fi}
+\foreach \j in {0,...,9}{\fill[ink] (\j,\k) circle(1.6pt);}
+}
+\node[anchor=west,align=left,font=\small\sffamily,text=ink] at (9.45,1) {All three products may enter\\the same scalar test.};
+\end{tikzpicture}
+\end{center}
+\textbf{Conditional change.} Observe each path through its ordered product at one time. Select at least $m$ private links used once per path, shown in teal, with independent histories given everything else. Restore the selected links from their original conditional law while retaining the weighted law of the rest. If the joint observations change by $\eta$, then
+\[
+                  \boxed{\ \Lambda(Y)\ \ge\ c_a\,m\,\eta^2\ }.
+\]
+There is no factor depending on the number of paths.
+
+\textbf{Change relative to the original ensemble.} Let $g$ be the shortest cycle length of an observed network with $N$ vertices. The minimum cost of a fixed total variation bias for its invariant data at one time has order $g$ when $\log N=o(g)$. An example with auxiliary spins shows why the size restriction matters.
+
+\boxnote{What follows for the Wilson problem}{The estimates restrict the measured law of a fluctuation. A slow mode can leave these scalar laws almost unchanged or shift the surrounding data that predict them. Controlling the full boundary signal on continuous histories remains open.}
+\tinytext{For independent review. No claim of priority, a general mass gap or a continuum limit is made.}
+
+\sect{The Wilson law and the two clocks}\label{setup}
+On a periodic three-dimensional cubic lattice of side at least seven, orient each link once. Write $U_j$ for a unit quaternion, use $U_j^{-1}$ in reverse and let $x_p=\tfrac12\tr U_p$ for the product about a plaquette. In the normalisation of drafts 002 and 003 the lattice Hamiltonian and ground-state equation are \cite{ks}
+\[
+ H=-\sum_j\Delta_j+a\sum_p(1-x_p),\qquad
+ \Delta_j=\tfrac14\Delta_{S^3(1),j},\qquad H\Omega=E_0\Omega .
+\]
+Here $0\le a<\infty$. For physical imaginary time $0\le t\le T$, start independent link Brownian motions of generators $\Delta_j$ from Haar. Feynman--Kac \cite{bp} gives the free-end law
+\begin{equation}\label{wilson}
+ \dd\mu=Z^{-1}\exp\!\left(a\int_0^T\sum_p x_p(t)\dd t\right)\dd\Prb_0 .
+\end{equation}
+Its midpoint density is the normalised square of $e^{-TH/2}\one$. At fixed volume this tends to $\Omega^2$ by positivity of the ground state and the spectral theorem. We work at finite $T$ with bounds uniform in $T$. We allow histories outside the active region $S$ to be held fixed by using the same conditional tilt.
+
+\mini{One observation and a full history update}
+Let $P_J$ condition on everything except the full histories in $J\subseteq S$. Put $Q_J=I-P_J$ and abbreviate singletons by $j$. On real $L^2(\mu)$ define
+\begin{equation}\label{energy}
+ B=\sum_{j\in S}Q_j,\qquad \cE_J(Y)=\sum_{j\in J}\|Q_jY\|_2^2,\qquad
+ \Lambda(Y)=\frac{\ip Y{BY}}{\|Y\|_2^2}\quad (Y\ne0).
+\end{equation}
+The operator $e^{-uB}$ runs independent rate-one conditional updates for auxiliary time $u$. Every update replaces a whole link path. The measured group element $X_j=U_j(t)$ uses a single fixed physical time. The dependency graph joins links sharing a plaquette. Its degree is at most $d=12$. Given the complement, any independent set has independent histories by factorisation of \eqref{wilson}.
+
+\mini{A uniform part in every draw}
+Let $m_1,M_1$ be the positive minimum and finite maximum of the unit-time one-link heat density relative to Haar. Given the other paths the time-dependent tilt at a link has absolute potential at most $4a$. Its tilted unit kernel is between $e^{-4a}m_1$ and $e^{4a}M_1$. Thus each incoming and outgoing amplitude at $t$ has maximum-to-minimum ratio at most $b=e^{8a}M_1/m_1$. A free tail shorter than one costs at most $e^{8a}$ by direct comparison. Normalising the product of the amplitudes gives
+\begin{equation}\label{eps}
+ \eps\le \frac{\dd\mu(X_j\in\cdot\mid\text{other paths})}{\dd\mathrm{Haar}}\le\eps^{-1},
+ \qquad \eps=b^{-2}>0 .
+\end{equation}
+No independence of time slices or prior estimate on the physical gap is assumed. For the abstract arguments one can take any finite system of standard Borel coordinates satisfying the stated conditional hypotheses.
+
+
+\sect{An arbitrary scalar under a conditional redraw}\label{redraw}
+Write $\pi_Y=Y^2\mu/\|Y\|_2^2$. For a block $D$, let $\pi_Y P_D$ keep its complement as distributed under $\pi_Y$ and draw $D$ from the original conditional law. The greatest change seen by a scalar test is
+\[
+ d_D(Y)=\|\pi_Y-\pi_Y P_D\|_{\rm TV}
+   =\sup_{0\le f\le1}|\pi_Y(f-P_D f)|.
+\]
+Here $\pi(f)$ denotes expectation. A test can use the whole configuration, including continuous histories. The quantity $P_D f$ is the prediction from the complement. Simply replacing it by $\mu f$ would also charge a change in that complement.
+
+\begin{proposition}\label{pack}
+Suppose $\gamma_D\|Q_D Y\|^2\le\cE_D(Y)$ for each of a collection of blocks. For nonnegative weights $w_D$ with $\sum_{D\ni j}w_D\le1$ at each active link,
+\begin{equation}\label{packeq}
+                 \sum_D w_D\gamma_D\,d_D(Y)^2\ \le\ \Lambda(Y).
+\end{equation}
+One can take $\gamma_D=1$ on any independent set, regardless of its size.
+\end{proposition}
+\begin{proof}
+For a probability law and a weight $y^2$ of positive mean, the total variation from reweighting is at most
+\[
+ \sqrt{1-(\E |y|)^2/\E y^2}\ \le\ \sqrt{\Var(y)/\E y^2}.
+\]
+Factor the difference of the two densities into the sum and difference of their square roots and use Cauchy--Schwarz. Apply this conditionally, average over the weighted complement and use Cauchy--Schwarz again. This gives $d_D(Y)^2\le\|Q_DY\|^2/\|Y\|^2$. Sum the assumed inequalities with the given weights. On an independent set use variance tensorisation conditional on the complement. This follows by expanding a function into orthogonal components indexed by the coordinates on which it is centred. Each nonconstant component is counted at least once.
+\end{proof}
+\mini{What geometry can force}
+Suppose each of $k$ disjoint independent sets separately destroys the same bias of at least $\eta$ when redrawn. Then $\Lambda(Y)\ge k\eta^2$. This includes tests on arbitrary histories. On the other hand, a centred product of two disjoint elementary plaquette traces can have its plaquettes arbitrarily far apart and still has $\Lambda\le8$. Only eight projections can change it and each is a contraction. Distance alone gives no growing lower bound.
+
+For a long path one would like a growing bound even if a single redraw has a weak effect. The next argument extracts a cost from one simultaneous redraw and the structure of the measured products.
+
+\sect{A product of many independent inputs}\label{one}
+Let $V_1,\ldots,V_m$ be independent full coordinates and $X_j=X_j(V_j)$ take values in a compact second countable group. Assume their densities relative to normalised Haar lie in $[\eps,\eps^{-1}]$. Let $Z$ be an ordered product with each $X_j$ occurring once, with either orientation and any fixed factors between them. Write $P_j$ for integrating $V_j$ alone.
+\begin{lemma}\label{root}
+For real $Y\in L^2$, the fluctuation of the conditional root mean square satisfies
+\begin{equation}\label{rootlaw}
+ \boxed{\displaystyle
+ \Var\!\left(\sqrt{\E[Y^2\mid Z]}\right)
+ \le \frac{24}{\alpha m}\sum_{j=1}^m\|(I-P_j)Y\|^2,\qquad \alpha=\eps^2.}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For density $h_j$, attach an independent auxiliary uniform variable at $j$ and mark it with probability $\eps/h_j(X_j)$ given $V_j$. Given the full inputs the marks are independent and their probabilities are at least $\alpha$. Given the mark vector $l$, the inputs are still independent and every marked $X_j$ is Haar. Write $\E_l$ for this law and $r$ for the mark count. Let $G=\{r\ge\alpha m/2\}$. The conditional probability of $G^c$ given all inputs is at most $\zeta=e^{-\alpha m/8}$ by the lower binomial tail bound. If $\alpha m<8\log 2$, the left side of \eqref{rootlaw} is at most $\Var Y$ by conditional Cauchy--Schwarz, so tensorisation suffices. Otherwise $\Prb(G)\ge1/2$.
+
+For a good $l$, set $v_l(z)=\sqrt{\E_l[Y^2\mid Z=z]}$, $b_l=\sqrt{\E_lY^2}$. For each marked $j$, the product $Z$ has Haar law even given every other input. Thus $P_j^lY$, obtained by integrating that input under $l$, is independent of $Z$. Comparing conditional norms gives
+\[
+ \Var_l(v_l(Z))\le\|Y-P_j^lY\|_{2,l}^2,\qquad
+ \E_l(v_l-b_l)^2\le 2\Var_l(v_l).
+\]
+The second bound uses $\E_lv_l^2=b_l^2$ and $v_l\ge0$. Average over the $r$ marked positions. Summing with the original label probabilities $p_l$ gives
+\begin{equation}\label{good}
+ \sum_{l\in G}p_l\E_l(v_l-b_l)^2
+       \le\frac{4}{\alpha m}\sum_j\|Y-P_jY\|^2.
+\end{equation}
+Indeed $P_j^lY$ is the best predictor from the remaining inputs under $l$, so comparison with the original $P_jY$ is valid before averaging.
+
+Set $b_G=\sqrt{\E[Y^2\mid G]}$ and $v=\sqrt{\E[Y^2\mid Z]}$. All good labels have the same output law, Haar. Given $G$ their proportions therefore do not depend on $Z$. The reverse triangle inequality for norms, first over $G,G^c$ conditional on $Z$, then over the good labels, gives
+\begin{equation}\label{mix}
+ \Var(v)\le \E(v-b_G)^2
+ \le\sum_{l\in G}p_l\E_l(v_l-b_l)^2
+       +\E[\one_{G^c}(|Y|-b_G)^2].
+\end{equation}
+Indeed within $G$ compare the vectors $(v_l(z))$ and $(b_l)$ with weights $p_l/\Prb(G)$. Their norms are $\sqrt{\E[Y^2\mid Z=z,G]}$ and $b_G$. Within $G^c$ compare $|Y|$ with the constant $b_G$ directly. This also handles zero conditional masses.
+
+The last term in \eqref{mix} is at most $\zeta\E(|Y|-b_G)^2\le6\zeta\Var Y$, since $(b_G-|\E Y|)^2\le\Var Y/\Prb(G)$. Combine \eqref{good} with tensorisation and $4+6x e^{-x/8}\le24$ for $x\ge0$. This proves \eqref{rootlaw}.
+\end{proof}
+
+\sect{One bound for any number of paths}\label{joint}
+
+\begin{theorem}\label{jointthm}
+Let $J$ be an independent set of active links, partitioned into groups $J_i$ of sizes $m_i\ge1$. Denote all remaining data by $R$. Assume \eqref{eps} and, given $R$, let $Z_i$ have the product form of Lemma~\ref{root} on $J_i$. Its fixed factors can depend on $R$. Write $Z=(Z_i)_i$. Then
+\begin{equation}\label{tv}
+ D_J(Y)^2:=\|(\pi_Y)_{R,Z}-(\pi_Y)_R\,\mu(\dd Z\mid R)\|_{\rm TV}^2
+ \ \le\ \frac{24}{\alpha\|Y\|^2}\sum_i\frac{\cE_{J_i}(Y)}{m_i}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At fixed $R$ the $Z_i$ are independent. Apply variance tensorisation to $v(Z)=\sqrt{\E[Y^2\mid R,Z]}$. In its $i$th variance term, condition on the other outputs. The raw inputs $V_{-i}$ of the other groups then have a law independent of $Z_i$. The function $v$ is the norm over that law of $w=\sqrt{\E[Y^2\mid R,V_{-i},Z_i]}$. Hence $\Var_{Z_i} v\le\E_{V_{-i}}\Var_{Z_i} w$ with these conditional laws. Use the norm inequality on two independent copies of $Z_i$ to see this. Apply Lemma~\ref{root} at fixed $R,V_{-i}$ and average. Finally the squared conditional total variation is at most $\Var(v\mid R)/\E[Y^2\mid R]$ by the square-root inequality of Proposition~\ref{pack}. Average over $(\pi_Y)_R$ and use Jensen. Zero-weight fibres contribute zero.
+\end{proof}
+
+
+\mini{Finding the selected links}
+Suppose each prescribed route has at least $\ell$ private links, each traversed just once by that route and unused by every other route. They may share all other links in any fashion. Set $b_0=8(d+1)$. Partition private links on each route into $\lfloor\ell/b_0\rfloor$ disjoint blocks of size $b_0$, discarding extras. There is a choice of one link per block with no adjacent choices in the dependency graph.
+
+Indeed choose independently and uniformly within each block. For every conflicting pair in different blocks the event of picking both has probability $b_0^{-2}$ and shares random choices with at most $2b_0d$ other events. Since $e(2b_0d+1)<b_0^2$, the symmetric Lov\'asz local lemma applies \cite{lll}. This choice is made from the geometry alone.
+\begin{corollary}\label{paths}
+For $\ell\ge b_0$ and $m=\lfloor\ell/b_0\rfloor$ take this set $J$ and record every route product $Z_i$. Even with all the remaining histories $R$ available, every scalar $f=f(R,Z)$ with $0\le f\le1$ satisfies
+\[
+ \big|\pi_Y f-\pi_Y P_J f\big|\ \le\ D_J(Y)
+            \ \le\ \sqrt{24\Lambda(Y)/(\alpha m)} .
+\]
+\end{corollary}
+The rule can inspect $R$ after the selection. The group elements being integrated out must enter through the stated products. In particular a second readout that reveals all the selected links individually can destroy the conclusion. The theorem also works for abstract outputs whenever a single marked input gives a fixed output law independent of the others within its group.
+
+\sect{What can be predicted from outside?}\label{predict}
+The decomposition
+\begin{equation}\label{split}
+ \pi_Y f-\mu f=\pi_Y(f-P_J f)+(\pi_Y-\mu)P_J f
+\end{equation}
+separates a change that the redraw removes from a change in the data used to predict $f$. The second term can be large even for gauge-invariant observations.
+
+\mini{One way to make the second term small}
+For $n$ prescribed route products as on the previous page, conditional on $R$ each designated input is a mixture of Haar with weight $\eps$ and a residual law. The draws may be split with independent coins. If every group has a Haar draw, the entire output vector has product Haar law, independently of $R$. This event has probability
+\[
+                 1-q=\prod_i(1-(1-\eps)^{m_i}).
+\]
+For any $0\le f(Z)\le1$ using products alone, $P_J f$ lies in an interval of width $q$ independent of $R$. Consequently
+\begin{equation}\label{direct}
+ \|(\pi_Y)_Z-\mu_Z\|_{\rm TV}
+      \le q+\sqrt{24\Lambda(Y)/(\alpha m)},\qquad
+      q\le n e^{-\eps m},\qquad m=\min_i m_i .
+\end{equation}
+For a test that can use $R$, the first term of \eqref{split} is still controlled. Its prediction may vary with $R$ even for exact Haar draws.
+
+\mini{A direct variance estimate}
+For a square-integrable $F=F(R,Z)$ we also have
+\begin{equation}\label{variance}
+           \|Q_J F\|^2\le\frac{24}{\alpha}\sum_i\frac{\cE_{J_i}(F)}{m_i}.
+\end{equation}
+Use the variance estimate inside the proof of Theorem~\ref{jointthm} with $Y=1+tF$ and divide by $t^2$. The conditional norm of $1+tF$ given $(R,Z)$ is $|1+tF|$. Its difference quotient tends to $F$ in $L^2$ by domination. If $F=F(Z)$ alone, every conditional law of $Z$ has the same component of mass $1-q$. Therefore
+\[
+               (1-q)\Var_\mu F\le \|Q_J F\|^2 .
+\]
+To see this, let $c$ be the product Haar mean of $F$. Given $R$, the squared displacement of the conditional mean from $c$ is at most $q$ times the conditional second moment about $c$, by Cauchy--Schwarz on the residual component. Subtract, then average.
+
+\boxnote{Example}{A square mesh of side $L$ with junctions spaced $\ell$ lattice units apart has order $(L/\ell)^2$ segments. Treat each segment as a route. All joint relations between coarse loop traces are included. At fixed $a$, if $\ell/\log L\to\infty$, a fixed bias from the original law costs at least order $\ell$. The conditional bound holds even for a much larger mesh.}
+
+\sect{Which sets of links can reveal a scalar?}\label{supports}
+A network can have many overlapping loops with no evident private segment. Here is a different criterion which uses the sets of links on which information can first appear. It also applies to scalar functions unrelated to group products.
+
+In Sections~\ref{supports}--\ref{bias} let $H\subseteq S$ denote the observed links. Write $\nu=\bigotimes_{j\in H}\nu_j$ for a reference product law of their designated values. Assume that the observed law is equivalent to $\nu$ with a density bounded above and below by positive constants, allowed to depend on the finite system. Given all other full coordinates, the law of $X_j$ must dominate $\eps\nu_j$ uniformly. We use a dependency graph of degree at most $d$ on all active coordinates, with conditional independence on independent sets as above.
+
+\mini{The smallest sets that can reveal the test}
+Fix $f=f(X_H)$ in $L^2$ and put $f_0=f-\nu f$. Let $\mathcal A$ be a family of nonempty subsets of $H$ such that
+\begin{equation}\label{support}
+       \E_\nu[f_0\mid X_D]=0
+       \quad\text{whenever $D\subseteq H$ contains no member of $\mathcal A$.}
+\end{equation}
+Every scalar has such a family. Take the inclusion-minimal $D$ with nonzero conditional expectation of $f_0$ under $\nu$. A common family can cover a whole class of scalars. The reference law is used to find the sets. All costs are evaluated in the interacting law.
+
+\mini{The probability of a remaining set}
+Fix a short resampling time $\delta>0$. Run $i=1$ or $2$ independent collections of rate-one Poisson clocks for that duration. A link $j\in H$ qualifies if its clock rang in each collection and no neighbour in $S$ rang in any collection. Independently mark each qualifying link with probability $\eps$. Let $p_i$ be the probability that some $A\in\mathcal A$ contains no marked link. Then $p_1\le p_2$ by coupling and
+\begin{equation}\label{prob}
+ p_i\le\min\!\left(1,\sum_{A\in\mathcal A}e^{-c_i|A|}\right),\quad
+ c_i=\frac{-\log(1-h_i)}{1+d^2},\qquad
+ h_i=\eps(1-e^{-\delta})^i e^{-id\delta}.
+\end{equation}
+Indeed the chance to be marked is at least $h_i$. Greedily select links of $A$ at mutual dependency distance at least three. Each choice removes at most $1+d^2$ candidates. The selected links have disjoint closed neighbourhoods, hence independent marking events. Use a union bound only at the last step.
+\boxnote{Two different counts}{A product of $k$ centred independent reference variables has one minimal set of size $k$. A sum of $k$ such variables has $k$ singleton sets. The same number of inputs can lead to very different resampling costs.}
+
+
+\sect{Why random updates give an energy bound}\label{clocks}
+Write $K_\delta=e^{-\delta B}$ and $\bar f=f-\mu f$. Let $M_{f_0}$ denote multiplication by $f_0$.
+\begin{theorem}\label{erase}
+Under \eqref{support}, for any $f\in L^2$,
+\begin{equation}\label{norm}
+ \|K_\delta\bar f\|^2\le p_1\|\bar f\|^2,\qquad
+ \Lambda(\bar f)\ge\frac{\log(1/p_1)}{2\delta}\quad(\bar f\ne0).
+\end{equation}
+For bounded $f$ one also has
+\begin{equation}\label{sandwich}
+ |\mu f_0|\le p_1\|f_0\|_\infty,\qquad
+ \|K_\delta M_{f_0}K_\delta\|_{2\to2}\le p_2\|f_0\|_\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix clock realisations and let $J$ be the qualifying set. Its links are pairwise nonadjacent. Their projections commute with every projection in the relevant sequences, since neighbours never rang and non-neighbour conditional updates commute. The product of their projections is $P_J$. In each sequence it can be moved to either end. Repeated occurrences collapse by idempotence.
+
+Given the complement of $J$, split the designated draws independently into reference and residual parts using coins of probability $\eps$. Write $p(J)$ for the conditional probability over coins that some $A$ remains unhit. When all sets are hit, integrate the marked values first. Equation~\eqref{support} gives zero for $f_0$. The unmarked values are admissible almost surely by absolute continuity, since each split with positive probability is dominated by the original joint law. On the remaining event conditional Cauchy--Schwarz gives
+\[
+          |P_J f_0|^2\le p(J)P_J(f_0^2),\qquad
+          |P_J f_0|\le p(J)\|f_0\|_\infty
+\]
+with the second bound for bounded functions.
+
+The average of one clock sequence of projections is $K_\delta$, by the Poisson expansion. Move $P_J$ to act first on $f_0$, use contractivity of the remaining projections and average by Jensen. This yields $\|K_\delta f_0\|^2\le p_1\|f_0\|^2$. Subtract the square of $\mu f_0$ on both sides, using $p_1\le1$. Spectral Jensen gives $e^{-2\delta\Lambda(\bar f)}\le\|K_\delta\bar f\|^2/\|\bar f\|^2$. The scalar mean bound follows by integrating $P_Jf_0$.
+
+For two independent sequences move the common $P_J$ in each next to the multiplier. The middle operator is $P_J M_{f_0}P_J=M_{P_Jf_0}P_J$. Its norm is at most $p(J)\|f_0\|_\infty$. Average over both sequences to get \eqref{sandwich}.
+\end{proof}
+\tinytext{For example, $\|\one_{[0,\lambda]}(B)\bar f\|^2\le p_1e^{2\delta\lambda}\|\bar f\|^2$ by spectral calculus. The first bound is a drop over one short interval. The evolved function need no longer obey the original support condition, so iteration would require a separate argument.}
+
+\sect{Loop networks and the shortest cycle}\label{girth}
+Take a prescribed finite simple spatial subgraph with link set $H\subseteq S$ and $N$ vertices. Observe all $X_j$ at one physical time. Consider every scalar invariant under $X_{vw}\mapsto k_v X_{vw} k_w^{-1}$ with arbitrary independent vertex choices, acting on the observed graph alone. The law may include fixed exterior fields. Use product Haar for $\nu$.
+
+\begin{lemma}\label{forest}
+All simple cycles together form one family $\mathcal A$ satisfying \eqref{support} for every such scalar.
+\end{lemma}
+\begin{proof}
+If the retained edges form a forest, averaging all other edges under Haar gives an invariant function of the forest. Choose a root per component. Transform successively from the root outwards to set every forest element to the identity. Thus the action is transitive and the function is constant, equal to its Haar mean. For an almost-everywhere invariant function first average over the compact vertex group to choose an invariant version.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.82cm]
+\foreach \x in {0,5.8}{
+\begin{scope}[shift={(\x,0)}]
+\draw[line width=1pt,light] (0,0) rectangle (4,1.55) (2,0) -- (2,1.55);
+\draw[line width=1.4pt,teal] (0,1.55)--(0,0)--(4,0)--(4,1.55) (2,0)--(2,1.55);
+\ifdim\x pt<1pt
+\draw[line width=1.4pt,teal] (0,1.55)--(2,1.55);
+\draw[line width=4pt,white] (2,.02)--(2,1.53);
+\draw[accent,line width=1.4pt] (1.89,.66)--(2.11,.88) (1.89,.88)--(2.11,.66);
+\node[font=\small\sffamily,ink] at (2,-.48) {A tree remains};
+\else
+\draw[line width=1.4pt,teal] (0,1.55)--(2,1.55)--(4,1.55);
+\draw[line width=4pt,white] (2,.02)--(2,1.53);
+\draw[accent,line width=1.4pt] (1.89,.66)--(2.11,.88) (1.89,.88)--(2.11,.66);
+\node[font=\small\sffamily,ink] at (2,-.48) {The outer cycle survives};
+\fi
+\foreach \i in {0,2,4}{\foreach \j in {0,1.55}{\fill[ink] (\i,\j) circle(2pt);}}
+\end{scope}}
+\draw[accent,line width=1.4pt] (2.89,1.44)--(3.11,1.66) (2.89,1.66)--(3.11,1.44);
+\end{tikzpicture}
+\end{center}
+\tinytext{Crosses indicate integrated links. Erasing the common edge hits both elementary squares while leaving their combined perimeter completely intact.}
+
+Let $g$ be the shortest cycle length. If there are no cycles every invariant scalar is constant. Otherwise set $r=\lfloor(g-1)/2\rfloor$. A surviving cycle contains a simple unmarked path of $r$ edges. Such a path is unique for its ordered endpoints, since two would contain a cycle of length at most $2r<g$. Bound the probability for each path as in \eqref{prob} and sum over endpoints. Thus
+\begin{equation}\label{count}
+         p_i\le\min(1,N^2e^{-c_i r}),\qquad
+         \frac{[c_1 r-2\log N]_+}{2\delta}\le
+                 \inf_f\Lambda(f-\mu f)\le g .
+\end{equation}
+The infimum is over nonconstant square-integrable invariant scalars on $H$. For the upper bound a normalised trace of one shortest loop has positive variance by equivalence to Haar. At most $g$ terms in \eqref{energy} act on it. The lower bound includes arbitrary nonlinear combinations and all cycles, even if there are exponentially many simple cycles. On a cubic lattice $N^2$ can be replaced by $N(2r+1)^3$ by counting possible endpoints.
+
+
+\sect{A bias in any measurable relationship}\label{bias}
+Keep a family $\mathcal A$ as in \eqref{support}. Let $\beta(Y)=\sup_f|\pi_Y f-\mu f|$ over all $0\le f\le1$ satisfying that condition. On a network we can restrict to the gauge-invariant tests. This is total variation on the invariant observations. A scalar chosen to maximise the bias is covered.
+\begin{proposition}\label{biasprop}
+For every $\lambda>0$,
+\begin{equation}\label{beta}
+ \beta(Y)\le p_1+p_2e^{2\delta\lambda}
+                     +2\sqrt{\Lambda(Y)/\lambda}.
+\end{equation}
+Consequently if $\beta(Y)\ge\eta>0$ and $p_1+\sqrt{p_2}\le\eta/2$, then
+\begin{equation}\label{betacost}
+                  \Lambda(Y)\ \ge\ \frac{\eta^2}{64\delta}\log(1/p_2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Normalise $\|Y\|=1$ and write $Z=\one_{[0,\lambda]}(B)Y$. Spectral calculus gives $\|Y-Z\|^2\le\Lambda(Y)/\lambda$. Replacing $Y$ by $Z$ in $\ip{Y}{M_{f_0}Y}$ costs at most $2\|Y-Z\|$ since $\|f_0\|_\infty\le1$. Write $Z=K_\delta e^{\delta B}Z$ and use \eqref{sandwich}. The compressed term is bounded by $p_2 e^{2\delta\lambda}$ and $|\mu f_0|\le p_1$. This proves \eqref{beta}. Take $\lambda=\log(1/p_2)/(4\delta)$ for \eqref{betacost}. The constant case is vacuous.
+\end{proof}
+\mini{How much correlation can survive?}
+For a nonzero initial test $W$, put $Y_u=e^{-uB/2}W$ and $K(u)=\|Y_u\|^2=\ip W{e^{-uB}W}$. Its normalised spectral measure at $u$ is the original one tilted by $e^{-ux}$. Differentiating gives
+\[
+   -(\log K)'(u)=\Lambda(Y_u),\qquad
+   (\log K)''(u)=\Var_u(x)\ge0 .
+\]
+If a specified bias at time $u$ costs at least $b$, the rate at every earlier time was at least $b$. Thus $K(u)/K(0)\le e^{-bu}$. No assumption about the earlier bias is needed. For example, on the Wilson networks of Section~\ref{girth} with $g\to\infty$ and $\log N=o(g)$, fixing $\delta$ gives
+\begin{equation}\label{lifetime}
+   \beta(Y_u)\ge\eta\quad\Longrightarrow\quad
+           K(u)/K(0)\le e^{-c_{a,\eta} g u}
+\end{equation}
+for a positive constant and all sufficiently large graphs. The analogous exponent for $D_J(Y_u)\ge\eta$ is $\alpha m\eta^2/24$ without a restriction on the number of paths.
+
+\sect{A physical energy bound from the ground state}\label{physical}
+Return to the full finite Wilson system with no frozen links, and let $\mu_\Omega=\Omega^2\dd U$ for product Haar $\dd U$ and $\|\Omega\|_2=1$. The observation time is $T/2$. For a real smooth function $F$ of the link values, integration by parts using $H\Omega=E_0\Omega$ cancels the terms with no derivative of $F$ and the mixed terms, giving
+\begin{equation}\label{ground}
+ \ip{\Omega F}{(H-E_0)\Omega F}
+       =\int\sum_j|\nabla_j F|^2\dd\mu_\Omega .
+\end{equation}
+Use the radius-two metric. The first nonconstant spherical harmonics have eigenvalue $3/4$ for $-\Delta_j$. Thus at fixed other histories the variance of $F$ is at most its squared distance to its one-link Haar mean. Comparing the density twice by \eqref{eps} and applying the Haar Poincar\'e inequality gives
+\[
+ \|Q_j F(U(T/2))\|^2\le
+             \frac{4}{3\eps^2}\,\E_\mu|\nabla_j F(U(T/2))|^2.
+\]
+This direction of comparison transfers a lower bound on resampling cost to physical energy.
+\begin{theorem}\label{phys}
+Let $\mathcal F$ be the nonconstant smooth invariant scalars of the one-time network of Section~\ref{girth}. For $f\in\mathcal F$ put $\psi_f=\Omega(f-\mu_\Omega f)$. Then
+\begin{equation}\label{physcost}
+ \boxed{\displaystyle
+ \frac{3\eps^2}{8\delta}\,[c_1 r-2\log N]_+
+ \ \le\ \inf_{f\in\mathcal F}
+ \frac{\ip{\psi_f}{(H-E_0)\psi_f}}{\|\psi_f\|^2}
+ \ \le\ \frac{g}{\eps}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Combine \eqref{count} with the variance comparison at each finite $T$ and pass to the midpoint limit at fixed volume. Use \eqref{ground}. For the upper bound take the half-trace around a shortest cycle. As a function of any one of its links it is a unit linear coordinate on the unit quaternion sphere, with Haar variance $1/4$ and squared radius-two gradient at most $1/4$. Equation~\eqref{eps} gives variance at least $\eps/4$ by minimisation over constants, also in the limit. The gradient sum is at most $g/4$.
+\end{proof}
+\mini{Using the bound for an arbitrary state}
+The same comparison transfers \eqref{beta} to a physical state $\Omega F$ with $\Lambda$ replaced by $4\ip{\Omega F}{(H-E_0)\Omega F}/(3\eps^2\|\Omega F\|^2)$. For each fixed bounded test, the midpoint laws converge in total variation by $L^2$ convergence of the normalised amplitudes. Take the supremum after passing to the limit. The restricted infimum in \eqref{physcost} is over a specified class of trial states. An individual trial state may still have a component at low energy.
+
+The lower bounds on state energy for a specified measurement law also apply to complex states. Passing to the modulus preserves the measured law and can only decrease the form, since $|\nabla |F||\le |\nabla F|$ almost everywhere. It can lose orthogonality to $\Omega$, but the lower bounds in Sections~\ref{each}--\ref{parity} do not use that condition.
+
+\sect{A cost for every scalar relationship}\label{each}
+Consider $n$ prescribed route products. On each route record a scalar $B_i=b_i(Z_i)$, for any bounded measurable $b_i$. Denote the law of the reports under the squared weight by $P$. Let $\rho_i$ be the law of $b_i$ under Haar. Define
+\[
+     d_i(P)=\|P-P_{-i}\otimes\rho_i\|_{\rm TV}.
+\]
+This measures how much the joint law changes when only report $i$ is replaced by an independent reference draw. It includes any change in the marginal. When the marginal is already $\rho_i$, it measures the dependence of that report on all the others.
+
+Choose $m_i$ private, pairwise nonadjacent links on route $i$. Each must occur exactly once there. This time the selections on \emph{different} routes need not be mutually nonadjacent. A greedy selection gives $m_i\ge \ell_i/(d+1)$ from $\ell_i>0$ private links. Put $q_i=(1-\eps)^{m_i}$.
+\begin{theorem}\label{arbitrary}
+For arbitrary report functions and any nonzero real $Y$, the joint law $P$ satisfies
+\begin{equation}\label{eachlaw}
+            \sum_i m_i[d_i(P)-q_i]_+^2\ \le\ \frac{24}{\eps^2}\Lambda(Y).
+\end{equation}
+For the one-time reports in a physical state $\psi=\Omega F$ of unit norm with real smooth $F$ the corresponding law satisfies
+\begin{equation}\label{eachphys}
+    \boxed{\displaystyle
+       \ip\psi{(H-E_0)\psi}\ \ge\
+             \frac{\eps^4}{32}\sum_i m_i[d_i(P)-q_i]_+^2 .}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{jointthm} separately to the selected group $J_i$ on route $i$. All other reports use only its complement. Restoring the original conditional law of $J_i$ moves the joint report law by at most $\sqrt{24\cE_{J_i}(Y)/(\eps^2 m_i\|Y\|^2)}$. The restored law is within $q_i$ of $P_{-i}\otimes\rho_i$ by the probability of no Haar draw. Use the triangle inequality and sum the resulting squared bounds. The $J_i$ are disjoint, so no energy is counted twice. Apply the midpoint comparison of Section~\ref{physical} to obtain \eqref{eachphys}. Total variation convergence passes to the reports and their marginals.
+\end{proof}
+\mini{An interpretation using predictions}
+For balanced binary reports with values $\pm1$, $d_i(P)=\tfrac12\E_P|\E_P[B_i\mid B_{-i}]|$. This is exactly the advantage over a fair guess of the best predictor using all remaining reports. For any prescribed scalar rule $0\le f\le1$ one may also replace $d_i$ by the absolute change in the mean of $f$ under that one replacement. No independence of the reports in the interacting law is assumed.
+
+\sect{A relationship invisible to every proper subset}\label{parity}
+Take $n\ge2$ edge-disjoint simple loops with lengths $l_i$. Write $k=\sum_i l_i$. Use only their magnitudes. Let $x_{C_i}=\tfrac12\tr U_{C_i}$ and let $t_*$ be the median of $|\mathrm{Re}\,U|$ for Haar $U\in\SU$ and set
+\[
+              B_i=\operatorname{sign}(|x_{C_i}|-t_*),\qquad F_*=\prod_i B_i.
+\]
+The threshold has zero mass. In this convention $t_*\simeq0.403973$ since the Haar real coordinate has density $2\sqrt{1-x^2}/\pi$. An independent Haar draw at \emph{any} of the $k$ links makes $F_*$ fair given every other link. This fact permits a bound even when the individual loops are short.
+\begin{theorem}\label{paritythm}
+For a normalised real physical state $\psi=\Omega F$ in the form domain, let $\eta=|\E_{\psi^2}F_*|$. Take an independent set of $m\ge k/(d+1)$ links from the union of the loops. Then
+\begin{equation}\label{paritybound}
+ \ip\psi{(H-E_0)\psi}\ \ge\
+       \frac{\eps^4 m}{128}\,[\eta-(1-\eps)^m]_+^2 .
+\end{equation}
+If $F_*$ is fixed with certainty under this state, a stronger bound is
+\begin{equation}\label{perfect}
+               \ip\psi{(H-E_0)\psi}\ge (3\eps^3/8)\, k .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Treat the single output $F_*$ as one group on the $m$ selected links at the midpoint. The product property used in Lemma~\ref{root} is that a marked input gives a fixed output law regardless of all other inputs. Here it gives the fair sign. The restored law is within $(1-\eps)^m/2$ of fair and the weighted law is at distance $\eta/2$. Apply \eqref{tv} and the comparison in Section~\ref{physical}. Approximate form-domain functions by smooth functions. Energy and norms converge and $L^2$ convergence gives convergence of the squared densities in $L^1$.
+
+For certainty, under the ground-state law the conditional probability of the allowed parity is at most $1-\eps/2$ given all other one-time links, for each of the $k$ choices. The density bounds \eqref{eps} pass to this conditioning by averaging and taking the midpoint limit in the measure inequalities. Since $F$ vanishes off the allowed event, conditional Cauchy--Schwarz gives $\|\E_{\mu_\Omega}[F\mid U_{-j}]\|^2\le1-\eps/2$. Thus each link contributes at least $\eps/2$ in conditional variance. Use the same conditional Poincar\'e comparison and \eqref{ground}, valid by form closure.
+\end{proof}
+The uniform law on the $2^{n-1}$ sign patterns with product $+1$ has uniform independent bits on every proper subset, since the last missing sign is forced once the others are chosen. It differs from independent fair bits by exactly one bit of entropy. The cost above grows with all $k$ links. The vacuum itself may have correlated bits.
+
+\mini{A direct resampling consequence}
+Before the physical energy comparison, the same argument gives $\Lambda(Y)\ge \eps^2 m[|\pi_Y F_*|-(1-\eps)^m]_+^2/96$ for any full-history weight. Thus a fixed parity bias at resampling time $u$ forces the remaining correlation fraction to be at most $\exp(-c_{a,\eta}ku)$ when $k$ is sufficiently large, by Section~\ref{bias}. This uses only magnitudes. No comparison of colour directions enters.
+
+\sect{Realising a prescribed scalar law in a physical state}\label{realise}
+The lower bound for a certainty constraint has the correct order. In particular the uniform parity law just described is attainable without favouring either magnitude range on any individual loop.
+\begin{proposition}\label{upper}
+On the edge-disjoint loops of Section~\ref{parity}, every probability law $P$ on the $n$ signs occurs in a smooth real gauge-invariant state orthogonal to the ground state with energy above $E_0$ at most $C_a k$. The constant is independent of the law, the number of loops and the volume.
+\end{proposition}
+\begin{proof}
+Choose nonzero, smooth, nonnegative functions $\phi_+,\phi_-$ compactly supported in the two open subsets of $(-1,1)$ determined by $|x|>t_*$ and $|x|<t_*$, respectively. Write $x_i=x_{C_i}$. For a pattern $s$ define
+\[
+    A_s=\prod_{i=1}^n\phi_{s_i}(x_i),\qquad
+    c_s=\frac{\mu_\Omega(x_1 A_s)}{\mu_\Omega(A_s)},\qquad
+    F_s=(x_1-c_s)A_s .
+\]
+The denominator is positive since the loops have disjoint edges and the finite vacuum density is strictly positive. The functions $F_s$ are nonzero, centred and have disjoint supports, as do their gradients for distinct patterns.
+
+For any link on loop $i$, fix every other link. Its factor in $F_s$ is a function $h(x_i)$ from the family $\phi_\pm(x)$ or $(x-c)\phi_\pm(x)$ with $|c|\le1$. The remaining factor is constant in that link. Under Haar, $x_i$ has the law of the real coordinate of a unit quaternion, regardless of the other links. For this finite union of compact families,
+\[
+  C_0=\sup_h
+       \frac{\int|\nabla h(\mathrm{Re}\,U)|^2\dd U}
+            {\int|h(\mathrm{Re}\,U)|^2\dd U}<\infty .
+\]
+No denominator vanishes, since a smooth nonzero bump has support containing an interval. Left and right multiplication and inversion are isometries. The two density comparisons under $\mu_\Omega$ therefore give $\int|\nabla_jF_s|^2\dd\mu_\Omega\le\eps^{-2}C_0\|F_s\|_{L^2(\mu_\Omega)}^2$. Sum over the $k$ links. The state
+\[
+          \psi=\Omega\sum_s\sqrt{P(s)}\, F_s/\|F_s\|_{L^2(\mu_\Omega)}
+\]
+is normalised, has the required law, and has the claimed energy by disjointness and \eqref{ground}.
+\end{proof}
+\boxnote{One relation, extensive energy}{For the uniform parity law the infimum of the physical energy above the vacuum lies between $(3\eps^3/8)k$ and $\eps^{-2}C_0 k$. A single collective constraint costs order $n\ell$ for $n$ loops of length $\ell$. This measures the cost of imposing the relation in the squared state. It does not assert that the parity event has small probability in the vacuum.}
+
+
+\sect{Sharpness at a prescribed resampling time}\label{match}
+Consider the full finite Wilson path law. Let $\beta$ test the invariant data on the observed network. The bias in \eqref{lifetime} is attainable with the stated order of the exponent even when the initial test must be centred and gauge invariant.
+\begin{proposition}\label{matchprop}
+For $0<\eta<1$ and every prescribed $u\ge0$, there is a real, centred, invariant $W$ such that
+\[
+      \beta(e^{-uB/2}W)\ge\eta,\qquad
+      \frac{\ip W{e^{-uB}W}}{\|W\|^2}\ge e^{-A_\eta g u}.
+\]
+The constant $A_\eta$ is independent of the volume and $T$. The choice of $W$ may depend on $u$.
+\end{proposition}
+\begin{proof}
+Take an event $E$ defined by thresholding a shortest loop half-trace so that $\mu(E)=p=(1-\eta)/4$. The trace law has no atoms by equivalence to Haar. Put
+\[
+             Y=\frac{\one_E-p}{\sqrt{p(1-p)}} .
+\]
+Then $\|Y\|=1$, $\mu Y=0$, $\pi_Y(E)=1-p$ and $\Lambda(Y)\le g$. Thus its bias on $E$ is $1-2p=(1+\eta)/2$.
+
+Choose $A_\eta=(8/(1-\eta))^2$. With $Z=\one_{[0,A_\eta g]}(B)Y$ we have $\|Y-Z\|\le A_\eta^{-1/2}$. The unit vector $\widehat Z=Z/\|Z\|$ differs from $Y$ by at most $2A_\eta^{-1/2}$. Cauchy--Schwarz then bounds the change of event probability under the squared density by $4A_\eta^{-1/2}\le(1-\eta)/2$. All projections preserve gauge invariance since the law and conditioning fields are invariant. Spectral calculus preserves centring because $B\one=0$.
+
+Take $W=e^{uB/2}\widehat Z$. The final test is $\widehat Z$ and $\|W\|^2\le e^{uA_\eta g}$ as required.
+\end{proof}
+\mini{The quantifiers matter}
+The upper restriction on the remaining correlation in \eqref{lifetime} holds for every $W$ and every time at which the bias is seen. The construction above is allowed to choose a separate initial test for each time. It need not be an observable of the network alone, a boundary force from draft 003, or a single state that keeps its bias indefinitely.
+
+\boxnote{One-loop check at zero magnetic coefficient}{Under product Brownian histories a centred function of one loop product at one time averages to zero whenever any link on the loop is redrawn. For a simple loop of length $g$ it is an exact eigenfunction of $B$ with eigenvalue $g$. The corresponding half-trace has physical energy $3g/4$. These are different time scales.}
+
+
+\sect{Many loops can repeat a weak signal}\label{many}
+A counterexample to dropping the size restriction under the general assumptions can be built from binary broadcasting on a tree \cite{tree}. It uses auxiliary spins and frames. It is outside the pure Wilson family.
+
+\mini{A bounded-degree interaction}
+Take $n=2^D$ disjoint cycles, each with $g\ge3$ edges. On a binary tree of depth $D$ start a fair sign at the root. Multiply by an independent sign of mean $\theta\in(1/\sqrt2,1)$ along each tree edge. Denote leaf signs by $h_i$. On the cycles draw independent Haar frames $A_v\in\SU$. Given the signs and frames, draw independent matrices $U_e$ with Haar densities
+\[
+          1+\xi s_e\,\mathrm{Re}(A_v^{-1}U_e A_w),\qquad
+          0<\xi<1,\qquad e=(v,w),
+\]
+where $s_e=h_i$ on one distinguished edge of cycle $i$, and $s_e=1$ elsewhere. Here $\mathrm{Re}$ is the real quaternion part. All coordinates are active, including all tree spins. The interaction factors give a dependency graph of degree at most five, joining variables in a common factor. The observed $U_e$ densities lie in $[1-\xi,1+\xi]$. The law is invariant under vertex gauge transformations acting also by $A_v\mapsto k_v A_v$.
+
+Set $\kappa=\xi/4$, $X_i=\mathrm{Re}\prod_{e\in i}U_e$ in cyclic order and $F=n^{-1}\sum_i X_i$. In frame coordinates the mean on one edge is $\kappa s_e$ by the coordinate second moment on $S^3$. Frames cancel around a loop. Thus
+\[
+       \E[X_i\mid\text{tree, frames}]=\kappa^g h_i,\qquad
+       \E[X_i^2\mid\text{tree, frames}]=1/4 .
+\]
+The square identity follows by integrating one edge, since the linear tilt is odd against the squared trace. The loops are independent given the tree and frames. The mean of $F$ vanishes. Only observed updates change it, hence $\cE_S(F)\le g/(4n)$ by comparison with the predictor omitting the touched summand.
+\mini{The collective effect}
+The correlation of $F$ with the root sign is $b=\kappa^g\theta^D$. Two independent uniform leaves first diverge just after level $j$ with probability $2^{-j-1}$ for $0\le j<D$. Their sign correlation then equals $\theta^{2(D-j)}$. Including coincident leaves gives
+\begin{equation}\label{treevar}
+ \Var F=\frac1{4n}+\frac{b^2}{2}\sum_{j=0}^{D-1}(2\theta^2)^{-j},
+ \qquad
+ \Lambda(F)\le \frac{g}{4\kappa^{2g}(2\theta^2)^D}.
+\end{equation}
+The rate bound uses $\Var F\ge b^2$. Take $D=\lceil Cg\rceil$ with $C>2\log(1/\kappa)/\log(2\theta^2)$. Then $\Lambda(F)$ decays exponentially up to the factor $g$, while the log of the number of observed vertices is of order $g$.
+
+\sect{Agreement with both signs still fair}\label{sign}
+Take two independent copies of Section~\ref{many}. Write $F_1,F_2$ for their averages and use the centred test $Y=F_1+F_2$. Flipping every tree sign and negating every distinguished matrix preserves the one-copy law and reverses $F$. Its law has no atom at zero by absolute continuity. Let
+\[
+          E=\{\operatorname{sign}(F_1)=\operatorname{sign}(F_2)\}.
+\]
+Under $\mu$ the signs are independent and fair. Under $\pi_Y$ each sign is still fair by simultaneous reversal. Independence under $\mu$ and expansion of $Y^2$ give
+\begin{equation}\label{signbias}
+       \pi_Y(E)-\tfrac12=\frac{(\E|F|)^2}{2\Var F},
+       \qquad \Lambda(Y)=\Lambda(F).
+\end{equation}
+Indeed $2\one_E-1$ is the product of the signs. Only the cross term contributes to its weighted mean. Since $\E|F|\ge b$, equation~\eqref{treevar} implies
+\[
+        \liminf_{g\to\infty} \big(\pi_Y(E)-\tfrac12\big)
+                   \ge 1-\frac{1}{2\theta^2}>0 .
+\]
+This example changes a relationship between two scalar signs while leaving both one-sign distributions exactly unchanged. It persists at resampling times tending to infinity. In fact the spectral inequality $(1-e^{-x})^2\le x$ for $x\ge0$ gives
+\[
+ \frac{\|e^{-uB/2}Y-Y\|^2}{\|Y\|^2}\le \tfrac12u\Lambda(Y).
+\]
+Thus any sequence with $u\Lambda(Y)\to0$ preserves the correlation fraction and the event bias up to $o(1)$, including some exponentially growing times.
+
+\mini{Where the information is}
+Pick the observed edges as $J$. Here all these edges are independent given the tree and frames. Each cycle is one product of $g$ inputs. Theorem~\ref{jointthm} gives
+\[
+          |\pi_Y(E)-\pi_Y P_J\one_E|
+              \le \sqrt{24\Lambda(Y)/((1-\xi)^2 g)}\ \longrightarrow 0.
+\]
+Hence the prediction from the auxiliary variables carries essentially the entire bias. A claim that repeated local redraws must exhaust every available source of scalar agreement would fail here.
+
+\boxnote{What the example rules out}{Bounded dependency degree, a positive uniform Haar component and noncommuting $\SU$ products alone do not imply a size-independent absolute cost proportional to girth. The tree is not a spatially local pure gauge interaction on a cubic lattice. This example makes no assertion of such a slow mode in \eqref{wilson}.}
+
+\sect{What a late Wilson boundary signal must satisfy}\label{late}
+Use the setting of draft 003, with a cube of $L$ vertices per side and inside links $S$. Let $\bd$ be the outside links sharing a plaquette with $S$. More distant paths are fixed. The norm integrates the inside and boundary. The generator $B=B_S$ updates the inside only. For any nonzero $W$ put
+\[
+    I(s)=\int_s^\infty K(u)\dd u,\qquad
+    \mathbb E_s[\Phi]=I(s)^{-1}\int_s^\infty K(u)\Phi(u)\dd u
+\]
+when $0<I(s)<\infty$. Here $K(u)=\|Y_u\|^2$, $Y_u=e^{-uB/2}W$. From $-K'(u)=K(u)\Lambda(Y_u)$ and spectral splitting at $x>0$,
+\begin{equation}\label{budget}
+ \mathbb E_s[\Lambda(Y_u)]=\frac{K(s)}{I(s)}
+          \le x+e^{-sx}\frac{\|W\|^2}{I(s)} .
+\end{equation}
+Indeed at rates $z\le x$ use $e^{-sz}\le x e^{-sz}/z$ and at higher rates bound the exponential. Finiteness of $I(s)$ excludes mass at zero.
+
+\mini{The tests in the boundary problem}
+For a boundary function $h$, write $A=\sum_{\ell\in\bd}\|Q_\ell h\|^2$, $g_\ell=Q_S Q_\ell h$ and let $D_\ell$ be the inside links within a specified plaquette-adjacency radius of $\ell$. For $W=G=\sum_\ell g_\ell$ or $W=T_r=\sum_\ell P_{D_\ell}g_\ell$, Cauchy--Schwarz gives $\|W\|^2\le|\bd|A\le6L^2 A$. The conditional projections defining the forces may update boundary links even though $B$ does not.
+
+Suppose $A>0$, $s=s_L=L^{4/5}/128$ and $I(s)\ge cLA$ for a fixed $c>0$. This is the scale singled out by the necessary condition in draft 003. Take $x=3\log L/s$ in \eqref{budget}. Equations~\eqref{packeq} and \eqref{tv} imply
+\begin{align}
+ \mathbb E_s\!\left[\sum_D w_D\gamma_D d_D(Y_u)^2\right]
+           &\le 3\log L/s+6/(cL^2),\label{packlate}\\
+ \mathbb E_s[D_J(Y_u)^2]
+           &\le \frac{24}{\alpha m}\big(3\log L/s+6/(cL^2)\big).\label{routelate}
+\end{align}
+The first line allows arbitrary tests of full histories. The second pays an additional factor $1/m$ for the joint route observations. Both permit an admissible deterministic choice at each time.
+
+\boxnote{Scope of this implication}{The inequalities are conditional on the displayed lower bound on $I(s)$. They describe how little a late squared weight can change in a redraw. To rule out that weight one would need to bound the part already predicted by the surrounding histories, including correlations among the different shell terms.}
+
+\sect{Absolute bias at late times and a time limitation}\label{temporal}
+For the family of Section~\ref{supports}, and $u\ge 2\delta$, use $Y_u=K_\delta Y_{u-2\delta}$ directly in \eqref{sandwich}. Maximising over the tests and integrating gives
+\begin{equation}\label{abs}
+ \mathbb E_s[\beta(Y_u)]
+ \le p_1+p_2\frac{I(s-2\delta)}{I(s)}
+ \le p_1+p_2\left(e^{2\delta}+e^{2\delta-s}\frac{\|W\|^2}{I(s)}\right)
+ \qquad(s\ge2\delta).
+\end{equation}
+For the last step split the inverse-rate integral at rate one. Under the assumptions of Section~\ref{late}, the parenthesis is bounded for fixed $\delta$ and large $L$. Therefore every invariant event on a prescribed inside network with $g\gg\log N$ and $g\to\infty$ has vanishing mean absolute bias, uniformly over all those events. This covers a whole joint distribution.
+
+\mini{Permitting extra data}
+The proof of \eqref{sandwich} also applies to $f(X_H,R)-\int f(x,R)\dd\nu(x)$ if $R$ consists of histories outside $H$ and the reference cancellation holds at fixed $R$. Use the corresponding conditional absolute continuity, valid in \eqref{wilson}. The unweighted conditional mean of this difference given $R$ is bounded by $p_1$ for $0\le f\le1$, by conditioning $P_J$ further on $R$ and averaging the clocks. Thus \eqref{abs} also bounds the change relative to the original conditional prediction given $R$, with the weighted marginal of $R$ kept fixed. For the forest proof, invariance must hold on the observed graph with $R$ fixed.
+
+\mini{Why a movie of traces is different}
+A fixed list of physical times with positive minimum spacing can be treated by using a direct product of groups. Each designated tuple has a uniformly positive density relative to independent Haar and a finite upper bound, with constants depending on the list and spacing. To see this, use the first marginal bound \eqref{eps}. In each later transition take the final interval of length $\sigma$ equal to the smaller of one and the minimum spacing. Its tilted kernel has ratio at most $e^{8a\sigma}M_\sigma/m_\sigma$. Multiply by the future amplitude ratio $b$ from Section~\ref{setup} and normalise. The forest test then needs separate invariance at every time.
+
+For a continuous history there is no such uniform comparison to independent Haar samples. Even at $a=0$, if $x_C$ is the half-trace of a simple cycle of length $g$ and $j$ lies on it, then
+\[
+ \E_0[x_C(t)x_C(t')\mid U_j(\cdot)]
+  =\tfrac14 e^{-3(g-1)|t-t'|/4}\,
+                   U_j(t)\cdot U_j(t').
+\]
+Condition first on the other links at the earlier time. Their later coordinate means decay by $e^{-3|t-t'|/4}$ per link. Their earlier product is Haar, giving the dot product by isotropy in four dimensions. A single retained edge can thus reveal a temporal scalar under the Brownian reference. This explains why the single-time forest argument cannot be used unchanged on whole histories.
+
+
+\sect{Checks and context}\label{checks}
+\mini{How to audit the argument}
+The key estimate for many routes is \eqref{mix}. Its use of the distribution of the marks conditional on the inputs is essential, because $Y^2$ may put extra weight on rare configurations. The variance estimate in Section~\ref{joint} conditions on the other outputs before using the norm inequality. A sum of total variations over individual routes would lose uniformity in their number.
+
+The second proof uses two independent update sequences in \eqref{sandwich}. A qualifying link must be movable to the multiplier from both sides. The count in \eqref{count} uses paths shorter than half the girth. Counting only elementary cycles, or assuming that any two paths of exactly half the girth with the same endpoints coincide, can give a false bound.
+
+\mini{Finite checks in the source archive}
+The accompanying Python programs use NumPy and the standard library. One enumerates finite product measures, tests the conditional norm estimate with nuisance coordinates and checks the law of a joint scalar comparison. Another constructs conditional projections on a graph of two overlapping squares. It computes the clock probabilities by enumeration and tests the inequalities for the full invariant subspace and its events. A third checks the tree and quaternion moments. A fourth enumerates 2,035 proper marginals of parity laws and integrates the construction of Section~\ref{realise} under a synthetic correlated tilt. These finite tests do not establish the theorems or a Wilson gap.
+
+\mini{Relation to earlier arguments}
+Conditioning on separated links is familiar from perimeter bounds for Wilson loop expectations \cite{simon,chatterjee}. Here the questions concern arbitrary functions of the measured data and the cost of a change in the law weighted by a surviving squared fluctuation. Draft 002 treats transported directions. Draft 003 gives the shell reduction used in Section~\ref{late}. Both are working papers in the \href{https://github.com/niall25v-cpu/su2-plaquette-gap/tree/91e1da652194fb8e6acf258a6127e2433dbaf191/preprints}{project archive}. The proofs in this draft can be read without assuming their conclusions about the physical gap.
+
+\begin{thebibliography}{6}\small
+\bibitem{ks} J. Kogut and L. Susskind, \href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories}, Phys. Rev. D \textbf{11} (1975), 395--408.
+\bibitem{bp} C. B\"ar and F. Pf\"affle, \href{https://arxiv.org/abs/1108.5082}{Wiener measures on Riemannian manifolds and the Feynman--Kac formula}, Theorem 6.2.
+\bibitem{simon} B. Simon and L. G. Yaffe, \href{https://doi.org/10.1016/0370-2693(82)90815-2}{Rigorous perimeter law upper bound on Wilson loops}, Phys. Lett. B \textbf{115} (1982), 145--147.
+\bibitem{chatterjee} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, Lemmas 12.2--12.3.
+\bibitem{lll} Y. Zhao, \href{https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec10-14.pdf}{Probabilistic Methods in Combinatorics}, MIT 18.226, Fall 2022, Lectures 10--14, independent transversals.
+\bibitem{tree} W. Evans, C. Kenyon, Y. Peres and L. J. Schulman, \href{https://users.cms.caltech.edu/~schulman/Papers/evansKPS00Ising.pdf}{Broadcasting on trees and the Ising model}, Ann. Appl. Probab. \textbf{10} (2000), 410--433.
+\end{thebibliography}
+\end{document}

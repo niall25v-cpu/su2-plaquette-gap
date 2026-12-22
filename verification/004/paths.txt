@@ -1,0 +1,4 @@
+three biased bits: all 256 indicator weights passed
+two products with hidden coordinates: TV=0.43643628, squared TV=0.19047663, root variance / norm=0.25691854
+512 inputs x 512 mark vectors: five weights passed, maximum conditional failure=0.00136524177
+noncommuting S3: all four erasure positions and 64 weighted product events passed

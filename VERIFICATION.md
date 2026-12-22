@@ -1,8 +1,8 @@
 # Verification record
 
-## Drafts 002 and 003
+## Drafts 002–004
 
-The arguments are written mathematical proofs proposed for review. The Python scripts below check finite instances and numerical consequences. No theorem in 002 or 003 has a Lean certificate. The existing Lean development is specific to 001.
+The arguments are written mathematical proofs proposed for review. The Python scripts below check finite instances and numerical consequences. No theorem in 002–004 has a Lean certificate. The existing Lean development is specific to 001.
 
 From the project root with Python 3.12 and NumPy 2.3.5, run
 
@@ -12,9 +12,9 @@ make resampling-papers
 sha256sum -c SHA256SUMS
 ```
 
-To install the Python dependencies first, use the virtual environment commands in the 001 section below and pass `PYTHON=.venv/bin/python` to Make. The new checks only require NumPy and the Python standard library. Run with assertions enabled. The new PDF builds require pdfLaTeX with the packages used in 001 plus Charter, Helvetica, Latin Modern, mathtools and TikZ. They produce `build/002/main.pdf` and `build/003/main.pdf` in separate directories. Both contain their figures and references in the TeX source. Each build takes two passes. The committed PDFs are stored under `preprints/`. Timestamps and TeX versions can change PDF bytes.
+To install the Python dependencies first, use the virtual environment commands in the 001 section below and pass `PYTHON=.venv/bin/python` to Make. The new checks only require NumPy and the Python standard library. Run with assertions enabled. The new PDF builds require pdfLaTeX with the packages used in 001 plus Charter, Helvetica, Latin Modern, mathtools and TikZ. They produce `build/002/main.pdf`, `build/003/main.pdf` and `build/004/main.pdf` in separate directories. All three contain their figures and references in the TeX source. Each build takes two passes. The committed PDFs are stored under `preprints/`. Timestamps and TeX versions can change PDF bytes.
 
-The recorded checks used CPython 3.12.16 and NumPy 2.3.5 on Linux with `OPENBLAS_NUM_THREADS=1`. Each script can also be run directly. Reference outputs are in [verification/002](verification/002) and [verification/003](verification/003). Last digits can vary across math libraries, especially with extended precision.
+The recorded checks used CPython 3.12.16 and NumPy 2.3.5 on Linux with `OPENBLAS_NUM_THREADS=1`. Each script can also be run directly. Reference outputs are in [verification/002](verification/002), [verification/003](verification/003) and [verification/004](verification/004). Last digits can vary across math libraries, especially with extended precision.
 
 | Check | Scope |
 | --- | --- |
@@ -26,6 +26,10 @@ The recorded checks used CPython 3.12.16 and NumPy 2.3.5 on Linux with `OPENBLAS
 | [Cube geometry](checks/003/check_geometry.py) | Translation counts, incidence degrees, collar counts and constants in the late bound |
 | [Boundary balance](checks/003/check_balance.py) | A seven-spin ring at 16 choices of coupling and block size. Checks the signed pairing, spectral-subspace inequality and finite-size comparison |
 | [Shell prediction](checks/003/check_transmission.py) | On the same type of ring, both projection bounds for the full boundary test space at 125 combinations of parameters |
+| [Scalar products](checks/004/check_paths.py) | All 256 weights given by indicators on three bits, the conditional root norm with hidden inputs, explicit marking probabilities and noncommuting permutations |
+| [Overlapping squares](checks/004/check_networks.py) | Four gauge orbits, 112 forests and complete invariant subspaces for two binary measures. The two-window probabilities are computed by summing over clock and mark events |
+| [Magnitude parity](checks/004/check_parity.py) | All 2,035 proper marginals for 2–10 bits, the Haar median and the smooth trial construction for two different target laws under a synthetic three-loop tilt |
+| [Auxiliary signs](checks/004/check_broadcast.py) | Exact quaternion moments, exact tree sums through depth three, the scalar sign identity, large-depth bounds and a one-link radial quadrature |
 
 The finite spin spaces in the checks are not Wilson simulations. The cube and surface enumerations are independent of the spin examples. The scripts do not bound the supremum in the [open shell estimate](NEXT-ESTIMATE.md#scalar-predictions-from-shells).
 
