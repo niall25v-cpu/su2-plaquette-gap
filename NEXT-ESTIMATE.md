@@ -1,8 +1,40 @@
-# A sharper next question for the interacting vacuum
+# Open estimates for the interacting vacuum
+
+## Scalar predictions from shells
+
+[Draft 003, Sections 6–11](preprints/003/Wilson-Boundary-Memory.pdf) gives a way to test persistent scalar correlations in the homogeneous Wilson model. It uses conditional expectations of **whole histories**. The older overlapping-block approach below uses the **one-time ground-state law**.
+
+Take a cube with interior links $S$ and outside neighbours $\partial S$. Freeze more distant links. Write $P_J$ for conditional expectation given the complement of $J$, $Q_J=I-P_J$ and $B_S=\sum_{j\in S}Q_j$. For a boundary test $h$, define
+
+$$
+A=\sum_{\ell\in\partial S}\lVert Q_\ell h\rVert^2,\qquad
+g_\ell=Q_S Q_\ell h,\qquad G=\sum_{\ell\in\partial S}g_\ell.
+$$
+
+Let $D_\ell(r)$ be the interior links within $r$ steps of $\ell$ in the graph of links sharing squares. The sum $T_r=\sum_\ell P_{D_\ell(r)}g_\ell$ retains the boundary and the respective predictors from distance $r+1$. The shells vary with the term. The relevant norm is
+
+$$
+\mathcal N_s(W)^2=\int_s^\infty \langle W,e^{-u B_S}W\rangle\,du.
+$$
+
+Fix the magnetic coefficient $a$ and take $s_L=L^{4/5}/128$ and $r(L)=\lfloor(\log\log L)^{1/4}\rfloor$ for sufficiently large $L$. The draft derives the following necessary consequence of a vanishing physical lattice gap.
+
+$$
+\liminf_{L\to\infty}\frac1L\sup_{A>0}
+\frac{\mathcal N_{s_L}(T_{r(L)})^2}{A}\ge\frac1{32e}.
+$$
+
+The supremum includes all finite durations, all allowed box sizes, all frozen distant data and all boundary tests. The order of quantifiers matters. An upper bound strictly below the displayed constant along any diverging subsequence would suffice to exclude gap closure at that coefficient. No such upper bound at general coupling is claimed.
+
+**An independent finite-size alternative** is to establish at a single $L$ that $\sup_{A>0}\mathcal N_0(G)^2/A < L(L-1)/(6L-4)$. Both approaches need an estimate on the entire sum. Bounding each term separately and discarding the signs of the cross terms may lose powers of the surface area. A variance bound alone can miss the contribution of very low rates.
+
+**A test of proposed proofs.** The perimeter observable in Proposition 1 of 003 is unchanged by resampling the common link. Any claim that every nonconstant function of two overlapping trace histories pays a positive cost at that link fails this example. [Draft 002](preprints/002/Transport-and-Resampling.pdf) controls an angular bias in a prescribed frame. It does not remove this scalar example.
+
+## Overlapping blocks at one physical time
 
 **Exploratory addendum to Section 7.** This is a sufficient criterion and a concrete way to attack the outstanding estimate. No bound on the required angles in the interacting Yang–Mills vacuum is claimed. The method adapts classical overlapping-block arguments, for example the bisection method discussed in [Toninelli's notes on kinetically constrained models](https://www.ceremade.dauphine.fr/~toninelli/KCM_springer_brief.pdf) and the broader [block factorisation literature](https://doi.org/10.1007/s00220-021-04237-1).
 
-## Rephrase the problem
+### Rephrase the problem
 
 Fix a finite lattice and its true ground-state probability law. On the gauge-invariant subspace of its square-integrable functions, let
 
@@ -12,7 +44,7 @@ $$
 
 Here D is a set of links. Gauge transformations preserve the law and act separately on each link coordinate, so these conditional projections preserve gauge invariance. The goal is a lower bound on the sum of the single-block variances relative to the global variance.
 
-## A two-region estimate
+### A two-region estimate
 
 Write a region as a union of two possibly overlapping regions, $D=A\cup B$. Define
 
@@ -30,7 +62,7 @@ $$
 
 **Proof.** Put $g=(I-P_D)f$, $R=P_A-P_D$, $S=P_B-P_D$. The two differences are orthogonal projections because $P_D$ is a subprojection of each larger projection. If $u,v$ belong to the ranges of $R,S$, respectively, then $|\langle u,v\rangle|\le\rho\|u\|\|v\|$. Thus the map $(u,v)\mapsto u+v$ has squared norm at most $1+\rho$. Composing with its adjoint yields $R+S\le(1+\rho)I$. Subtract the two projected squared norms from $2\|g\|^2$.
 
-## A scale-by-scale target
+### A scale-by-scale target
 
 At each level j of a finite recursive cover, choose a distribution of pairs A, B for each parent D. Suppose that
 
@@ -58,7 +90,7 @@ $$
 
 Combined with Lemma 7, this would give a volume-independent gap in the chosen lattice units. A physical continuum statement would still need control as the coupling changes, a suitable energy conversion and a rigorous limiting argument.
 
-## How to try to falsify it first
+### How to try to falsify it first
 
 1. For product Haar measure, the conditional projections commute and $P_AP_B=P_D$. A disjoint partition gives a bound of 1 for the block coefficient. The exact singlet count in Section 7 gives 32. This comparison shows how much the recursion can lose.
 2. In Proposition 8 choose D to be the whole lattice and partition the selected triples into two halves of comparable size, keeping each triple intact. Each half can predict the common sign with mean squared error at most $A_*^{\lfloor N/2\rfloor}$. The two centred posterior means then have normalised correlation tending to one by Cauchy–Schwarz. The angle estimate correctly detects a global problem that pair traces miss.

@@ -1,0 +1,4 @@
+Reflected after zero False  D(start) D(end) = -0.318821123
+Reflected after zero True   D(start) D(end) =  0.318821123
+Both trajectories have identical four-staple Grams to tolerance 1e-12.
+All 601 x 601 determinant products on each path agree to tolerance 1e-12.

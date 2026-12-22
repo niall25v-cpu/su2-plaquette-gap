@@ -1,0 +1,13 @@
+L= 2  n=    4  b=   16  p=1/4  maximum incidence row sum=10
+L= 3  n=   18  b=   42  p=3/7  maximum incidence row sum=12
+L= 4  n=   48  b=   80  p=3/5  maximum incidence row sum=14
+L= 5  n=  100  b=  130  p=10/13  maximum incidence row sum=14
+L= 6  n=  180  b=  192  p=15/16  maximum incidence row sum=14
+L= 7  n=  294  b=  266  p=21/19  maximum incidence row sum=14
+L= 8  n=  448  b=  352  p=14/11  maximum incidence row sum=14
+L= 9  n=  648  b=  450  p=36/25  maximum incidence row sum=14
+L=10  n=  900  b=  560  p=45/28  maximum incidence row sum=14
+L=12  n= 1584  b=  816  p=33/17  maximum incidence row sum=14
+L=16  n= 3840  b= 1472  p=60/23  maximum incidence row sum=14
+L=20  n= 7600  b= 2320  p=95/29  maximum incidence row sum=14
+Cube counts, incidence, collar bound and late-time constants passed.

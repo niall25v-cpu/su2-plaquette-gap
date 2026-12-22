@@ -1,0 +1,8 @@
+Binary transport with three auxiliaries. Cutoff 3.
+Tilt    initial rate  discarded L2  final bias
+ 0.00   2.000000      0.000000      0.375000
+ 0.15   1.955666      0.311914      0.354792
+ 0.50   1.572895      0.211000      0.366263
+ 1.00   0.839949      0.130057      0.372731
+ 1.80   0.207117      0.029578      0.374881
+Conditional cancellation, joint projections, truncation and inverse evolution passed.

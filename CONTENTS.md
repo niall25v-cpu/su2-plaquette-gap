@@ -1,5 +1,32 @@
 # Manuscript and claim map
 
+## 002 · The cost of alignment under link resampling
+
+[Paper](preprints/002/Transport-and-Resampling.pdf) · [LaTeX](preprints/002/main.tex) · [Checks](checks/002) · [Outputs](verification/002)
+
+| Location | Claim or construction | What to check |
+| --- | --- | --- |
+| §1–2, Theorem 1 | Energy of a fixed discrepancy in the distribution of reports | Ball growth bounds, conditional Haar domination, independence of non-neighbours and the precise observer rules |
+| §3–4, Lemma 2 and (3) | A group of links invisible to the endpoints removes angular bias unless the weight is sensitive there | A path edge occurs on exactly one root branch. Selection uses only the fixed tree and graph. The counting bound charges each active link only locally |
+| §4–5 | A tree through separated centres attains the energy order | The general lower bound is over every allowed tree. The reverse example chooses one tree |
+| §6, Theorem 3 | Matching orders in the exponent of a correlation fraction | An energy upper bound alone is insufficient for backwards evolution. Check spectral truncation, the margin in the bias and the time-dependent choice of initial test |
+| §7–8 | Application to SU(2) and a gauge-invariant example | Only one physical time is used for transport. Each update redraws the entire link history. No uniformity as the coefficient diverges |
+
+## 003 · Boundary correlations and scalar memory in the Wilson model
+
+[Paper](preprints/003/Wilson-Boundary-Memory.pdf) · [LaTeX](preprints/003/main.tex) · [Checks](checks/003) · [Outputs](verification/003)
+
+| Location | Claim or construction | What to check |
+| --- | --- | --- |
+| §2–3, Propositions 1–2 | Quadratic covariation recovers the perimeter. Four traces also recover relative orientation | Physical imaginary time, rank avoidance, the sign of the continuous lift and the reflection argument |
+| §4 and §12 | Two rescaled errors for finite sampling | Limits concern the Brownian reference only. A finite computation tests independent moment formulas |
+| §5, (4) | A local resampling rate uniform in the physical duration | Two-colour pin comparison, conditioning on endpoints and tensorisation over intervals |
+| §6–9, Theorem 3 | Sufficient fixed-size criterion and a necessary late lower bound | The midpoint variance comparison, the sign of (8), the spatial weights and the order in which limits are taken |
+| §10, Proposition 4 | Cross terms among local prediction errors are controlled in an integrated norm | Predict each boundary contribution separately. Only that term's interior dependence is moved to its own shell |
+| §11 | A large late integral can coexist only with small mean angular discrepancy for admissible rules | Applies 002 to the squared weights of 003. An upper estimate on the scalar sum remains open |
+
+These are proposed results for independent review. The checks cover specified examples and algebra. They do not establish a uniform assertion about the Wilson measure, a priority claim or the continuum gap.
+
 ## 001 · Mathematical physics · Lattice gauge theory
 
 [Paper](preprints/001/SU2-Plaquette-Gaps.pdf) · [LaTeX](preprints/001/main.tex) · [Diagram](preprints/001/books.pdf)
@@ -18,7 +45,7 @@
 | Proposition 8 | A smooth family for which chosen pairs are independent but the gap closes | Two-branch density and a Rayleigh quotient | Written argument, posterior identity checked |
 | §9 | Continuum limit | Unresolved | No claim |
 
-## Questions for an independent reviewer
+## Questions for an independent reviewer of 001
 
 1. Does the form-domain argument at the interior zero give the proposed radial second-eigenvalue estimate with the regular sphere boundary conditions?
 2. Does restricting the comparison operator to simultaneous conjugation singlets justify all angular selection rules, including the parity of its two-factor singlets?

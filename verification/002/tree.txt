@@ -1,0 +1,5 @@
+dimension 1, 27 cases, largest k(1+b)^(h-1)/N = 0.989899
+dimension 2, 27 cases, largest k(1+b)^(h-1)/N = 2.765432
+dimension 3, 23 cases, largest k(1+b)^(h-1)/N = 8.250000
+dimension 4, 15 cases, largest k(1+b)^(h-1)/N = 22.500000
+Separated centres, local paths, spanning trees and core lengths passed.

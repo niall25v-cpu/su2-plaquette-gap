@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=16pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,charter,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,tikz,fancyhdr,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172B34}
+\definecolor{accent}{HTML}{884124}
+\definecolor{teal}{HTML}{006560}
+\definecolor{pale}{HTML}{EDF5F3}
+\definecolor{light}{HTML}{BBCED0}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={The cost of alignment under link resampling},pdfauthor={AI-assisted research draft for independent review}}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\baselinestretch}{1.04}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Transport on graphs and Wilson histories}
+\fancyhead[R]{\small\sffamily\bfseries\color{accent}Research draft 002\quad / \quad v0.1}
+\fancyfoot[L]{\small\sffamily\color{ink}22 December 2026\quad / \quad AI-assisted draft for independent review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\mini}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxnote}[2]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt}\setlength{\parskip}{4pt}{\sffamily\bfseries\color{teal}#1\par}#2\end{minipage}}\endgroup\par}
+\newcommand{\tinytext}[1]{\par{\small\sffamily\color{teal}#1\par}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\bd}{\partial S}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The cost of alignment under link resampling}{overview}
+{\small\sffamily\bfseries\color{accent}MATHEMATICAL PHYSICS\quad / \quad RESEARCH DRAFT 002\quad / \quad 22 DECEMBER 2026\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\raggedright The cost of alignment under link resampling\par}
+\vspace{5pt}
+
+Suppose each of $N$ observers reports a direction. To compare their reports we transport them along a fixed tree of random group elements. Each observer can read nearby tree links and all data off the tree. How slowly can a fluctuation decay if the directions, weighted by the surviving squared fluctuation, still show a detectable bias?
+
+We give a sharp order for this tradeoff under conditional resampling. The result applies to compact groups acting transitively by isometries, subject to two explicit conditions on the link law. A main example is the adjoint action of $\SU$ on colour directions in the three-dimensional spatial Wilson model. The conditional updates in that example replace whole imaginary-time histories.
+\mini{Main result in brief}
+Suppose balls of radius $r$ contain order $r^h$ vertices. An observer can read tree edges touching the ball of radius $b$ about its vertex, where $b+1$ is small compared with the diameter. For a fixed positive bias, the least possible normalised resampling energy has order
+\[
+             \boxed{\displaystyle \frac{N}{(1+b)^{h-1}} .}
+\]
+The lower bound holds for every prescribed tree. The matching upper bound uses a suitable tree. Both bounds hold for interacting laws satisfying the hypotheses. The proof uses the number of separate groups of edges that can disrupt agreement and the number of observers that can use each group.
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+Transport graph & Ball exponent $h$ & Cost at fixed bias\\
+\midrule
+A line of $L$ vertices & 1 & order $L$\\
+The surface of a cube of side $L$ & 2 & order $L^2/(1+b)$\\
+A solid cube of side $L$ & 3 & order $L^3/(1+b)^2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\mini{A consequence for a lifetime}
+If a fixed bias is present at resampling time $u$, the remaining correlation fraction is at most $\exp[-cNu/(1+b)^{h-1}]$. A matching exponent up to constants is attainable for each prescribed $u$, allowing the initial test to depend on $u$. We give the two quantifier orders explicitly.
+\boxnote{Scope}{This is a statement about an auxiliary reversible dynamics. It allows general square-integrable tests. The narrower class of boundary forces generated by Wilson conditional averages need not attain the same bound. Angular uniformity permits persistent scalar correlations. Neither a physical lattice mass gap at general coupling nor a continuum limit follows.}
+\tinytext{The argument is presented for review without a priority claim. The accompanying programs check individual finite cases. They do not formally verify the theorems.}
+
+\sect{The transport and the probability law}
+Let $G=(V,E)$ be a finite connected simple graph with $N$ vertices, graph distance $d$ and diameter $D_0\ge1$. Write $B(x,r)$ for its closed balls. Assume fixed $h\ge1$ and positive constants $c_-,c_+$ with
+\begin{equation}\label{growth}
+ c_- r^h\le |B(x,r)|\le c_+ r^h\qquad (1\le r\le D_0).
+\end{equation}
+For $r>D_0$ the upper bound still holds. Only the upper bound on balls and the lower bound on $N$ are used in the lower estimate.
+
+Fix a compact second countable group $K$ acting continuously, transitively and isometrically on a non-singleton compact metric space $(X,d_X)$. Scale $d_X$ to diameter one. Let $\omega$ be the invariant probability, the image of normalised Haar by $k\mapsto kv$ for any $v\in X$. Put $\bar d=\int d_X(z,v)\dd\omega(z)>0$, independent of $v$.
+\mini{Active coordinates}
+In a probability space of standard Borel coordinates there are finitely many active links $S\supseteq E$ and exterior data $\mathcal A$ held fixed by the updates. Each graph edge has a designated $K$-valued function of its own coordinate, used in a chosen orientation, with inverse for the reverse direction. Assume the following conditions almost surely given the exterior.
+\begin{enumerate}
+\item Given every other coordinate the designated group element at an edge has law at least $\eps$ times Haar for a fixed $\eps>0$.
+\item There is a dependency graph on $E$ of maximum degree $\Delta$ such that the full coordinates of every independent set are conditionally independent given all remaining data.
+\end{enumerate}
+The remaining active links may be arbitrary. Write $P_J$ for conditional expectation given the exterior and the links outside $J$, $Q_J=I-P_J$. For one link write $P_j,Q_j$. On real $L^2$ define
+\[
+ B=\sum_{j\in S}Q_j,\quad
+ \cE(Y)=\ip Y{BY}=\sum_{j\in S}\|Q_jY\|_2^2,\quad
+ \Lambda(Y)=\cE(Y)/\|Y\|_2^2\quad(Y\ne0).
+\]
+Every $P_j$ is an orthogonal projection. Thus $B$ is bounded, positive and self-adjoint. Each term of $\cE$ equals half the mean squared change under one independent conditional redraw.
+\mini{Observations}
+Choose a rooted spanning tree using at most $\mathcal A$. Let $R_{ox}$ transport from $x$ to the root $o$ by the ordered tree product. At each $x$ choose a measurable $v_x\in X$ using the exterior, all active coordinates off the tree and only tree edges touching $B(x,b)$. The integer $b\ge0$ is common to all observers. No restriction on $Y$ is imposed by this observation rule.
+
+
+\sect{Statements and a test of the whole distribution}
+Put $q=1+b$. The empirical distribution $\mu$ and its discrepancy from $\omega$ are
+\[
+ \mu=\frac1N\sum_{x\in V}\delta_{R_{ox}v_x},\qquad
+ d_{\rm Lip}(\mu,\omega)=\sup_{\Lip(f)\le1}|(\mu-\omega)f| .
+\]
+Here $\mu f=\int f\dd\mu$. The supremum may use a countable dense family of tests anchored at one point. The discrepancy is bounded by one. Define the bias of a nonzero real test $Y$ as
+\[
+ \beta(Y)=\E_Y d_{\rm Lip}(\mu,\omega),\qquad
+ \E_Y Z=\E[Y^2 Z]/\|Y\|_2^2.
+\]
+This takes the discrepancy before averaging configurations. A preferred direction that varies randomly from one configuration to another can still contribute.
+\begin{theorem}[Energy of a biased distribution]\label{cost}
+Fix $0<\eta<\bar d$. There are constants $c,C,\delta_0>0$ depending only on the growth constants, $h,\Delta,\eps,X$ and $\eta$. If $q\le\delta_0 D_0$, put $M=N/q^{h-1}$. Then
+\begin{enumerate}
+\item For every allowed tree and observation rule, $\beta(Y)\ge\eta$ implies $\Lambda(Y)\ge cM$.
+\item For each law satisfying the assumptions there are an allowed tree, a rule and a nonzero $Y$ with $P_SY=0$, $\beta(Y)\ge\eta$ and $\Lambda(Y)\le CM$.
+\end{enumerate}
+\end{theorem}
+The second assertion gives existence over trees and observables. It does not assert a matching example on each prescribed tree. We treat the lifetime in Theorem~\ref{life}.
+\mini{A reduction to bounded scalar tests}
+Choose a finite Borel partition $A_1,\ldots,A_J$ of $X$ into nonempty cells of diameter at most $\eta/4$. Approximating a unit Lipschitz function by one value per cell after subtracting its value at a basepoint gives
+\[
+ d_{\rm Lip}(\mu,\omega)\le\eta/2+\sum_i|(\mu-\omega)(A_i)|.
+\]
+Indeed the representative values have absolute value at most one and each probability incurs error at most $\eta/4$. Thus if $\beta(Y)\ge\eta$, some deterministic cell indicator $f$ satisfies
+\begin{equation}\label{rho}
+ \E_Y |(\mu-\omega)f|^2\ge \rho,\qquad \rho=\eta^2/(4J^2).
+\end{equation}
+This reduction handles a test chosen after seeing the directions without interchanging a supremum and an expectation.
+
+\sect{The lower bound by separate sets of edges}
+For any deterministic measurable $|f|\le1$ let $\phi_x=(f(R_{ox}v_x)-\omega f)/2$. Choose a positive integer $m$ and let $R=((\Delta+1)m+1)q$. Write $H_x$ for the graph edges with both ends in $B(x,R)$ and set
+\[
+ e_x=\sum_{j\in H_x}\|Q_jY\|_2^2/\|Y\|_2^2 .
+\]
+\begin{lemma}\label{pair}
+For $d(x,y)>2R$ one has
+\[
+       |\E_Y\phi_x\phi_y|\le(1-\eps)^m+2\sqrt{e_x/q}.
+\]
+\end{lemma}
+\begin{proof}
+Fix the exterior first. The tree path from $x$ to $y$ has, for each $i=q,\ldots,R-1$, a first edge taking distance from $x$ from $i$ to $i+1$. These $(\Delta+1)mq$ edges are distinct and lie in $H_x$. No such edge touches either allowed observation ball. Each occurs exactly once in one of the two root paths and is absent from the other. Greedy selection in the dependency graph leaves at least $mq$ pairwise nonadjacent edges. Partition $mq$ of these into $q$ sets of size $m$.
+
+For any one set $J$, the projections $P_j$ for $j\in J$ commute and multiply to $P_J$ by conditional independence. Thus for $Z=P_JY$,
+\[
+ \|Y-Z\|_2^2\le\sum_{j\in J}\|Q_jY\|_2^2.
+\]
+Conditional on the complement, the $m$ designated elements have independent laws, each with a Haar component of weight $\eps$. Holding the others fixed, integration against any one Haar component averages the affected report to $\omega$ by invariance and transitivity. Neither input $v_x,v_y$ uses that edge. Hence $|P_J(\phi_x\phi_y)|\le(1-\eps)^m$. Since $Z$ is measurable on the complement,
+\[
+ |\E Y^2\phi_x\phi_y|\le (1-\eps)^m\|Y\|_2^2
+                    + 2\|Y\|_2\|Y-Z\|_2 .
+\]
+Average over the $q$ sets, use Cauchy--Schwarz and use disjointness to bound their summed energies by that on $H_x$. If the tree depends on the exterior, do the calculation with conditional norms before dividing and apply Cauchy--Schwarz again on averaging the exterior.
+\end{proof}
+\mini{The source of cancellation}
+A group element occurs with arbitrary fixed factors on either side and possibly inverted. This still maps Haar to Haar. Transitivity is essential for centring at the same $\omega$ for all inputs. An Abelian adjoint action on multiple distinct directions fails this assumption. A transitive action of an Abelian group on itself satisfies it.
+
+
+\sect{Counting how many observers can share an edge}
+For a fixed edge $j$, at most $c_+ R^h$ vertices $x$ have $j\in H_x$, by looking at one endpoint of $j$. Thus $\sum_x e_x\le c_+ R^h\Lambda(Y)$. Each vertex has at most $c_+(2R)^h$ partners at distance at most $2R$, including itself. Expand the squared discrepancy, use the trivial bound for these pairs and Lemma~\ref{pair} for the others. Cauchy--Schwarz in $x$ gives
+\begin{equation}\label{energy}
+ \E_Y|(\mu-\omega)f|^2\le
+ 4\left(\frac{c_+(2R)^h}{N}+(1-\eps)^m
+      +2\sqrt{\frac{c_+R^h}{Nq}\Lambda(Y)}\right).
+\end{equation}
+Choose $m$ with $4(1-\eps)^m\le\rho/4$. Take $\delta_0$ small enough that $4c_+(2R)^h/N\le\rho/4$, using $N\ge c_-D_0^h$. Equations~\eqref{rho} and \eqref{energy} imply
+\[
+ \Lambda(Y)\ge\frac{\rho^2 Nq}{256 c_+R^h}
+  =\frac{\rho^2}{256 c_+\big((\Delta+1)m+1\big)^h}\,
+        \frac{N}{q^{h-1}}.
+\]
+This proves the first assertion. The constants need not be useful at small sizes.
+\mini{A tree for the reverse inequality}
+Pick a maximal set of centres at pairwise distances greater than $b$. The balls of radius $\lfloor b/2\rfloor$ are disjoint. By \eqref{growth} the number $n$ of centres is at most $C_1N/q^h$, also for $b=0,1$ by increasing $C_1$. Grow a forest by simultaneous breadth-first search from them. Maximality ensures that every vertex has a path of length at most $b$ to its centre in the forest.
+
+Contract the cells of this forest. Choose a spanning tree of the connected quotient and lift each of its edges to one original edge between the corresponding cells. Adding these $n-1$ edges to the forest gives a spanning tree of $G$. Root it at one of the centres. Let $T_*$ be the minimal subtree connecting all centres. For each quotient edge, the path between its two centres costs at most $2b+1$ edges including the joining edge. Therefore
+\begin{equation}\label{length}
+ k=|E(T_*)|\le(2b+1)(n-1)\le 2 C_1 N/q^{h-1}.
+\end{equation}
+\boxnote{Two counts give the same power}{The lower bound pays for $q$ separate groups of edges near each observer and divides by the order $q^h$ of the number of observers sharing a neighbourhood. The construction connects order $N/q^h$ centres by paths of order $q$.}
+
+\sect{A matching biased test for an interacting law}
+Write $z(x)$ for the centre of the cell of $x$. Choose a fixed $v\in X$ at each centre and set $v_x=R_{z(x)x}^{-1}v$. Transport along the short path to the centre stays within $B(x,b)$, so this rule is allowed. Cancellation along a tree gives
+\[
+              R_{ox}v_x=R_{o z(x)}v.
+\]
+This holds even when the centre does not lie on the path from $x$ to $o$.
+\begin{center}
+\begin{tikzpicture}[x=.44cm,y=.44cm,font=\sffamily\small]
+\foreach \k in {0,1,2,3}{
+ \draw[teal,line width=1pt] (0,3*\k)--(9,3*\k);
+ \draw[teal,line width=1pt] (3*\k,0)--(3*\k,9);}
+\foreach \x in {0,...,9}{\foreach \y in {0,...,9}{\fill[ink] (\x,\y) circle(.85pt);}}
+\foreach \k in {0,3,6}{\foreach \y in {1,2,4,5,7,8}{\draw[accent,thick,->] (\k+2,\y)--(\k+.14,\y);}}
+\draw[teal,line width=1pt] (11,7)--(13.1,7);
+\node[anchor=west] at (13.3,7){Grid of possible connecting paths};
+\draw[accent,thick,->] (13.1,4.5)--(11,4.5);
+\node[anchor=west] at (13.3,4.5){Route read by a local observer};
+\node[anchor=west] at (11,2){Example on a square with $b=2$};
+\end{tikzpicture}
+\end{center}
+\tinytext{A square admits a simpler variant. Take grid vertices as centres, retain a spanning tree of the grid, then attach the interior rows by the arrows. The forest proof applies to general graphs.}
+
+Fix two different target points $w_\pm$ and disjoint open balls about them of small radius $r>0$. Let $E_\pm$ require all non-root centre reports at the root to lie in the corresponding ball. There are at least two centres once $\delta_0$ is sufficiently small. The fraction of vertices assigned to the root centre is at most $c_+q^h/N$. On either event the Lipschitz test $z\mapsto d_X(w_\pm,z)$ gives
+\[
+ d_{\rm Lip}(\mu,\omega)\ge\bar d-r-c_+q^h/N .
+\]
+By taking $r$ and $\delta_0$ small we can make this at least $\eta'=(\eta+\bar d)/2$.
+
+Both events have positive conditional probability $p_\pm=P_S\one_{E_\pm}$ almost surely. Indeed the joint law of the designated elements on $T_*$ dominates $\eps^k$ times product Haar given the exterior. Integrate a nonnegative test one coordinate at a time, using the conditional lower bound and the tower property. Under product Haar, the transports at all non-root vertices of $T_*$ are independent Haar, by exposing one new edge at a time. Both balls have positive $\omega$-mass.
+
+Use $Y=p_-\one_{E_+}-p_+\one_{E_-}$. Then $P_SY=0$, $\|Y\|_2>0$ and $\beta(Y)\ge\eta'$. Only the $k$ edges of $T_*$ can contribute to its energy. Each projection defect has norm at most one as an operator, so $\Lambda(Y)\le k$. This proves the second assertion of Theorem~\ref{cost} with room in the bias.
+
+
+\sect{A sharp lifetime bound at a prescribed time}
+Write $Y_u=e^{-uB/2}W$ for a nonzero starting test $W$. The squared norm
+\[
+  K_W(u)=\|Y_u\|_2^2=\ip W{e^{-uB}W}
+\]
+is the stationary two-time correlation for the rate-one conditional refresh of each active link. Indeed the sum of the one-link generators $P_j-I$ is $-B$. For a centred $W$ this correlation is a covariance. The choice of the half-time gives a positive weight on configurations.
+\begin{theorem}\label{life}
+Under the assumptions of Theorem~\ref{cost} let $M=N/q^{h-1}$. With constants of the same dependence, for each prescribed $u\ge0$,
+\begin{equation}\label{sandwich}
+ e^{-CMu}\le
+ \sup_{\substack{\text{allowed trees and rules},\ W\ne0\\
+                  P_SW=0,\ \beta(e^{-uB/2}W)\ge\eta}}
+ \frac{K_W(u)}{K_W(0)}
+ \le e^{-cMu}.
+\end{equation}
+The upper estimate also holds without centring. Bias is required only at the observation time.
+\end{theorem}
+\begin{proof}
+The spectral theorem gives $-(\log K_W)'(u)=\Lambda(Y_u)$. This rate is nonincreasing because its derivative is minus the variance of the spectral parameter under the probability proportional to $e^{-u\lambda}\dd\ip W{E_\lambda W}$. If the final rate is at least $cM$ by Theorem~\ref{cost}, integrating back to zero gives the upper bound.
+
+For the reverse inequality, normalise the $Y$ constructed on the preceding page to norm one. Its energy is at most $k$ and its bias at least $\eta'$. Set $Z=\one_{[0,Ak]}(B)Y$, where $A>1$. The spectral theorem gives $\|Y-Z\|_2\le A^{-1/2}$. Since $P_SB=BP_S=0$, $P_SZ=0$. Write $\widehat Z=Z/\|Z\|_2$. Then $\|Y-\widehat Z\|_2\le2/\sqrt A$. The discrepancy takes values in $[0,1]$, so
+\[
+ |\beta(Y)-\beta(\widehat Z)|
+ \le\|Y^2-\widehat Z^2\|_1\le4/\sqrt A .
+\]
+Choose $A$ with $4/\sqrt A\le\eta'-\eta$. Set $W=e^{uB/2}\widehat Z$. Its squared norm is at most $e^{Aku}$ and $Y_u=\widehat Z$. Use \eqref{length} to finish.
+\end{proof}
+\boxnote{Why the spectral projection matters}{For an interacting law, applying $B$ can enlarge the set on which a function depends. Small energy alone does not bound its backwards evolution. The projection controls that evolution and retains a fixed bias. The lower example may depend on $u$. It need not work for all times with one initial test.}
+
+\sect{Application to Wilson link histories}
+Use a periodic cubic spatial lattice with side at least $L+5$. Let $S$ contain all links with both endpoints in a cube of side $L$ vertices. Take as $G$ its surface graph, with $N=6L^2-12L+8$. Let $K=\SU$ act on unit imaginary quaternions by $v\mapsto gvg^{-1}$ with half-chordal distance on $S^2$. This is an isometric transitive action with $\bar d=2/3$. The surface satisfies \eqref{growth} with $h=2$. For the upper bound, count six coordinate squares of side $2r+1$. For the lower bound, a vertex on a face can reach a square of side comparable to $\min(r,L)$ on that face within $r$ steps. The diameter is between $L-1$ and $6L$.
+
+Take the Hamiltonian normalisation of draft 001 \cite{ks}. Put $\Delta_j=\Delta_{S^3(1),j}/4$, $x_p=\tfrac12\tr U_p$, and
+\[
+ H=-\sum_j\Delta_j+a\sum_p(1-x_p),\qquad
+ \dd\Prb_a=Z^{-1}\exp\!\left(a\int_0^T\sum_p x_p(t)\dd t\right)\dd\Prb_0 .
+\]
+Here $a\ge0$ is finite and $\Prb_0$ consists of independent stationary link Brownian motions of generators $\Delta_j$ on $[0,T]$. This free-end path law follows from Feynman--Kac \cite{bp}. The designated group element is the link at one fixed physical time. Resampling replaces its entire path. The other link paths outside $S$ are exterior data.
+\mini{Uniformity in physical duration}
+Given the other histories, one link feels a time-dependent potential bounded by $4a$ in absolute value, after dropping a constant. Let $m_1>0$ and $M_1<\infty$ be the minimum and maximum of its unit heat density relative to Haar. The tilted unit kernel lies between $e^{-4a}m_1$ and $e^{4a}M_1$. Thus the incoming and outgoing positive amplitudes at the observation time each have maximum-to-minimum ratio at most $\nu^{-1}=e^{8a}M_1/m_1$, using the adjacent unit interval. For a shorter free tail the potential bound suffices. Their normalised product dominates $\nu^2$ times Haar. This proves the first condition uniformly in $T$.
+
+The link dependency graph joins links sharing an elementary square. It has degree at most twelve. A set of pairwise non-neighbours has independent conditional paths given all others by factorisation of the density. Theorems~\ref{cost} and \ref{life} therefore apply at every fixed $a$, with
+\[
+                  M=\frac{6L^2-12L+8}{1+b}.
+\]
+Graph balls and coordinate balls on this surface have comparable radii. Nearby points on adjacent faces can be joined via the common edge, and opposite faces are separated by at least $L-1$ in coordinates. Changing to coordinate radii thus changes at most fixed factors in the estimates.
+
+
+\sect{Gauge symmetry, limits and checks}
+The matching Wilson example can be made invariant under the time-independent lattice gauge transformations acting at the vertices. At each centre choose a link going straight out of a face. In the parallel layer one step outside the face, choose a square incident to the new vertex. Transport the square holonomy back along the outgoing link. This based loop uses only exterior links. Its normalised imaginary part gives a unit direction $n_z$ at the centre, defined almost surely since the finite-time law is equivalent to product Brownian measure. The exceptional central holonomies have probability zero at a fixed physical time.
+
+Use $n_{z(x)}$ in place of $v$ on page 6. Take the target points to be $n_o$ and $-n_o$. All directions at the root rotate together. The two cap events and their conditional probabilities are invariant. Given the exterior, all the centre inputs and the two targets are fixed. The product Haar comparison and the proof of the lower example are unchanged. Conditional expectations commute with the gauge action since the law is invariant and each conditioning sigma-field is preserved. Consequently the spectral projection and exponential defining $W$ preserve the same invariance.
+\mini{Limitations}
+If every observer reads the full tree, choosing $v_x=R_{ox}^{-1}v$ yields perfect agreement even for constant weight. If a tree is selected after seeing the interior, the path used in Lemma~\ref{pair} can depend on the very edge being integrated. Neither choice is covered.
+
+The estimates are uniform over finite physical durations at fixed coefficient. No uniformity as $a$ increases is asserted. The general tests in Theorem~\ref{life} include tests chosen by a spectral projection. No representation of these tests as a specific physical excitation is proved. Draft 003 discusses the separate scalar correlation problem.
+\mini{Relation to prior work and reproducibility}
+Conditioning on separated links is a familiar tool in perimeter bounds for Wilson expectations \cite{simon,chatterjee}. Here it controls a product of two reports under a squared weight by charging its resampling energy. The separate sets of links, the counting argument and the matching construction are the points to scrutinise. The computations under \texttt{checks/002/} test the geometry and the spectral truncation on finite examples. They supply no priority or formal proof certificate.
+\begin{thebibliography}{4}\small
+\bibitem{ks} J. Kogut and L. Susskind, \href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories}, Phys. Rev. D \textbf{11} (1975), 395--408.
+\bibitem{bp} C. B\"ar and F. Pf\"affle, \href{https://arxiv.org/abs/1108.5082}{Wiener measures on Riemannian manifolds and the Feynman--Kac formula}, Theorem 6.2.
+\bibitem{simon} B. Simon and L. G. Yaffe, \href{https://doi.org/10.1016/0370-2693(82)90815-2}{Rigorous perimeter law upper bound on Wilson loops}, Phys. Lett. B \textbf{115} (1982), 145--147.
+\bibitem{chatterjee} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, Lemmas 12.2--12.3.
+\end{thebibliography}
+\end{document}

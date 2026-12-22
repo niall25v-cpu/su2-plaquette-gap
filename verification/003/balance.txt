@@ -1,0 +1,18 @@
+J=0.10 length=1   D(0)=0.019479  threshold=0.50   predicted >=0.802625   actual 0.802625
+J=0.10 length=2   D(0)=0.011989  threshold=1.00   predicted >=0.802625   actual 0.802625
+J=0.10 length=3   D(0)=0.010327  threshold=1.50   predicted >=0.789040   actual 0.802625
+J=0.10 length=4   D(0)=0.010073  threshold=2.00   predicted >=0.780685   actual 0.802625
+J=0.50 length=1   D(0)=0.290013  threshold=0.50   predicted >=0.238406   actual 0.238406
+J=0.50 length=2   D(0)=0.378200  threshold=1.00   predicted >=0.238406   actual 0.238406
+J=0.50 length=3   D(0)=0.371091  threshold=1.50   predicted >=0.231942   actual 0.238406
+J=0.50 length=4   D(0)=0.340760  threshold=2.00   predicted >=0.225412   actual 0.238406
+J=1.00 length=1   D(0)=0.464675  threshold=0.50   predicted >=0.035972   actual 0.035972
+J=1.00 length=2   D(0)=0.865929  threshold=1.00   predicted >=0.035972   actual 0.035972
+J=1.00 length=3   D(0)=1.187475  threshold=1.50   predicted >=0.035097   actual 0.035972
+J=1.00 length=4   D(0)=1.425560  threshold=2.00   predicted >=0.034275   actual 0.035972
+J=1.30 length=1   D(0)=0.489088  threshold=0.50   predicted >=0.010973   actual 0.010973
+J=1.30 length=2   D(0)=0.957057  threshold=1.00   predicted >=0.010973   actual 0.010973
+J=1.30 length=3   D(0)=1.395032  threshold=1.50   predicted >=0.010710   actual 0.010973
+J=1.30 length=4   D(0)=1.795930  threshold=2.00   predicted >=0.010471   actual 0.010973
+16 ring/block combinations, each with a slow mode and six mixtures, passed.
+Binary tests only. These numbers are not estimates for the SU(2) vacuum.

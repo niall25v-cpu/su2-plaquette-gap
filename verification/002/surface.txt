@@ -1,0 +1,3 @@
+232 connected grids with full surface coverage, no chain cycles, radius bounds passed.
+Largest (number of grid tree edges) * q / N = 3.834490
+The sign of the lifetime inequality passed for 500 positive mixtures of rates.

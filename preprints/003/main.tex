@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=26mm,bottom=26mm,headheight=16pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,charter,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,tikz,fancyhdr,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172B34}
+\definecolor{accent}{HTML}{884124}
+\definecolor{teal}{HTML}{006560}
+\definecolor{pale}{HTML}{EDF5F3}
+\definecolor{light}{HTML}{BBCED0}
+\hypersetup{colorlinks=true,allcolors=accent,pdftitle={Boundary correlations and scalar memory in the Wilson model},pdfauthor={AI-assisted research draft for independent review}}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\baselinestretch}{1.04}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}SU(2) histories and finite-size estimates}
+\fancyhead[R]{\small\sffamily\bfseries\color{accent}Research draft 003\quad / \quad v0.1}
+\fancyfoot[L]{\small\sffamily\color{ink}22 December 2026\quad / \quad AI-assisted draft for independent review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\mini}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\boxnote}[2]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt}\setlength{\parskip}{4pt}{\sffamily\bfseries\color{teal}#1\par}#2\end{minipage}}\endgroup\par}
+\newcommand{\tinytext}[1]{\par{\small\sffamily\color{teal}#1\par}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\bd}{\partial S}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Boundary correlations and scalar memory in the Wilson model}{overview}
+{\small\sffamily\bfseries\color{accent}MATHEMATICAL PHYSICS\quad / \quad RESEARCH DRAFT 003\quad / \quad 22 DECEMBER 2026\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\raggedright Boundary correlations and scalar memory in the Wilson model\par}
+\vspace{5pt}
+
+How can a fluctuation last through repeated resampling when the transported colour directions have lost their alignment? Two neighbouring Wilson plaquettes give a small example. Their continuous trace histories determine the trace around the combined perimeter. That scalar is unchanged by every resampling of the common link.
+
+We give a finite-size criterion for a separate scalar question. Take a cube with $L$ vertices per side and average out its interior. A conditional redraw of a boundary link can depend on the discarded interior. Measure this dependence by a centred function $G$ and let the inside histories undergo conditional resampling with the boundary fixed. Write $\cD_L(s)$ for the largest time integral of the resulting correlation from time $s$ onwards, normalised by the energy of the boundary test. Section~\ref{cube} specifies the supremum.
+\mini{Two ways to test a fixed magnetic coefficient}
+In electric units and at fixed lattice spacing, we obtain the following implications for the three-dimensional spatial $\SU$ Wilson Hamiltonian.
+\begin{itemize}
+\item A volume-independent physical gap follows if, at any one size $L\ge2$,
+\[
+                \cD_L(0)<\frac{L(L-1)}{6L-4}.
+\]
+\item If instead physical gaps tend to zero along increasing volumes, then for $L\ge512$
+\[
+             \cD_L\big(L^{4/5}/128\big)\ge \frac{L}{32\ee}.
+\]
+The same leading lower bound, up to a relative $o(1)$, must survive replacing each local contribution to $G$ by its conditional prediction from a more distant shell together with the boundary data.
+\end{itemize}
+\mini{Which part of a fluctuation is still available?}
+The proof bounds the sum of the local prediction errors, including their cross terms, in the norm relevant to time-integrated correlations. The shell radius can tend to infinity very slowly. This leaves a specific sum of scalar predictions to control. Different terms use different shells.
+\boxnote{Status and interpretation}{The two inequalities above are a sufficient test and a necessary consequence, respectively. The required upper estimate for general positive coefficient remains open here. A fixed-spacing result would still leave the continuum construction and scaling problem. The time exponent is a consequence of the estimates, with no claim of optimality.}
+\tinytext{This working draft uses the conventions of drafts 001 and 002. The scalar argument is self-contained. It does not assume an angular decay estimate.}
+
+\sect{The path law and the two time variables}
+On a periodic spatial torus of side $M\ge7$, take unit quaternions with radius-two metric. With $\Delta_j=\Delta_{S^3(1),j}/4$, the Hamiltonian and its ground state satisfy \cite{ks}
+\[
+ H=-\sum_j\Delta_j+a\sum_p(1-x_p),\quad
+ x_p=\tfrac12\tr U_p,\quad H\Omega=E_0\Omega,\qquad 0\le a<\infty .
+\]
+The first positive eigenvalue of $-\Delta_j$ is $3/4$. At finite volume the normalised ground state is smooth, strictly positive, unique up to phase and gauge invariant, by ellipticity, positivity improvement and symmetry. Write $\Delta^{\rm phys}_M$ for the first positive energy above it in the gauge-invariant sector. The coefficient $a$ is dimensionless in these units.
+
+For physical imaginary time $0\le t\le T$, start independent Brownian links at Haar with generators $\Delta_j$. Their law $\Prb_0$ gives the free-end Wilson path measure by the Feynman--Kac formula \cite{bp},
+\begin{equation}\label{wilson}
+             \dd\Prb_a=Z^{-1}\exp\!\left(a\int_0^T\sum_p x_p(t)\dd t\right)\dd\Prb_0.
+\end{equation}
+The two laws are equivalent for fixed finite $M,T,a$. At fixed $M$, the marginal at $T/2$ tends to $\Omega^2$ times product Haar as $T$ grows. Indeed the density is the normalised square of $e^{-TH/2}\one$ and the constant has positive ground-state overlap.
+
+The stationary ground-state diffusion has generator
+\[
+ \mathcal L f=-\Omega^{-1}(H-E_0)(\Omega f)
+        =\sum_j(\Delta_j f+2\nabla_j\log\Omega\cdot\nabla_j f).
+\]
+The drift cancels in $\mathcal L(fg)-f\mathcal L g-g\mathcal L f=2\sum_j\nabla_j f\cdot\nabla_j g$. This identity gives the bracket density in physical time.
+\mini{Resampling time}
+Let $P_J$ condition on all link histories outside $J$ under \eqref{wilson}. Write $Q_J=I-P_J$ and $P_j,Q_j$ for singletons. Define bounded positive operators on real $L^2$ by
+\[
+       B_J=\sum_{j\in J}Q_j,\qquad B=\sum_jQ_j,\qquad
+       V(F)=\ip F{BF}=\sum_j\|Q_j F\|_2^2.
+\]
+The auxiliary time $u$ in $e^{-u B_J}$ counts independent rate-one conditional updates of the histories in $J$. The identity $\|Q_jF\|_2^2=\tfrac12\E|F-F^{(j)}|^2$ uses an independent conditional redraw at $j$. Write $j\sim k$ for distinct links sharing a square. Non-neighbour projections commute because their joint conditional law factors. Each link has twelve neighbours.
+
+\sect{Information retained by overlapping traces}
+Take two squares sharing a link $U$. Orient the remaining three-link routes $S_1,S_2$ from the same initial to final endpoint as $U$. As unit quaternions the normalised traces of the squares and their perimeter are
+\[
+ X=U\cdot S_1,\qquad Y=U\cdot S_2,\qquad Z=S_1\cdot S_2 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1.13cm,font=\sffamily\small]
+\fill[pale] (-1,0) rectangle (1,1.6);
+\draw[->,teal,very thick] (0,0)--(-1,0)--(-1,1.6)--(-.04,1.6);
+\draw[->,ink,very thick] (0,0)--(1,0)--(1,1.6)--(.04,1.6);
+\draw[->,accent,very thick] (0,0)--(0,1.57);
+\node at (-.5,.8){$X$};\node at (.5,.8){$Y$};\node[accent] at (0,-.25){$U$};
+\node[teal,anchor=east] at (-1.05,.8){$S_1$};\node[anchor=west] at (1.05,.8){$S_2$};
+\draw[->,ink,thick] (1.84,.8)--(2.62,.8);
+\draw[teal,very thick] (3.95,0)--(2.95,0)--(2.95,1.6)--(3.95,1.6);
+\draw[ink,very thick] (3.95,0)--(4.95,0)--(4.95,1.6)--(3.95,1.6);
+\draw[light,dashed] (3.95,0)--(3.95,1.6);
+\node[fill=white] at (3.95,.8){$Z$};
+\node at (3.95,-.25){Merged loop};
+\end{tikzpicture}
+\end{center}
+\begin{proposition}\label{merger}
+Almost surely the two continuous scalar paths determine the perimeter path via
+\begin{equation}\label{bracket}
+         \boxed{\displaystyle Z(t)=X(t)Y(t)+2\frac{\mathrm d}{\mathrm dt}[X,Y]_t .}
+\end{equation}
+If $S_1$ is also known then $X$ alone with $S_1$ recovers $U$.
+\end{proposition}
+\begin{proof}
+At the reference law a product of $k$ distinct oriented link paths has generator $k\Delta$ by bi-invariance and the chain rule. Its coordinate bracket matrix per unit time at $v$ is $k(I-vv^\top)/2$ by the spherical gradient formula. Under $\Prb_0$ the three routes are independent. Only $U$ contributes to the cross bracket of $X,Y$, giving $(Z-XY)/2$. Likewise the componentwise bracket density of $X,S_1$ is $3(U-XS_1)/2$. Its inversion gives the second statement. The bracket densities are continuous. Products of increments determine the brackets in probability and a deterministic subsequence almost surely, which suffices for measurability. Equivalence transfers the identities to \eqref{wilson}. The ground-state diffusion has the same bracket by the drift cancellation above.
+\end{proof}
+When two loops share one contiguous $k$-edge route and the three routes are edge-disjoint from each other, the factor $2$ becomes $2/k$. Join elementary squares into rows and then rows into rectangles. All continuous elementary trace histories in a nonwrapping rectangle therefore determine the outer trace. This survives redraws of every strictly internal link.
+
+Loop mergers from stochastic cross terms are familiar in lattice loop equations \cite{ssz}. The use here is recovery of one path from others. The derivative is of quadratic covariation. Finitely many time samples do not supply it.
+
+
+\sect{A relative orientation and a sampling limit}
+Use all four incident squares around $U$, with surrounding paths $S_i$ and traces $X_i=U\cdot S_i$. For the related one-time sign ambiguity in trace data see Watson~\cite{watson}. Define $D(t)=\det[S_1(t),\ldots,S_4(t)]$ in an oriented real quaternion basis. Left and right multiplication by unit quaternions preserve orientation, so this is invariant under common endpoint gauge transformations.
+\begin{proposition}
+The four continuous $X_i$ determine every product $D(t)D(s)$ almost surely. These products survive a conditional redraw of $U$. The continuous pairwise perimeter traces $S_i\cdot S_j$ alone do not determine $D(0)D(T)$.
+\end{proposition}
+\begin{proof}
+Put $A=[S_1,S_2,S_3,S_4,U]$. Equation~\eqref{bracket} supplies all entries of $A^\top A$. Almost surely $A$ has rank four throughout. Indeed for $k$ unit columns in $\R^4$ the rank-$r$ stratum has codimension $(4-r)(k-r)$, by choosing the $r$-plane and $k$ spanning unit vectors in it. For five columns, rank at most three is a union of smooth strata of codimension at least two. These are polar for the nondegenerate reference diffusion in local charts \cite{polar}. Initial rank is full almost surely. The same argument shows the first three columns stay independent.
+
+Let $c_j=(-1)^{j+1}\det A_{\widehat j}$, omitting column $j$. Cofactor expansion yields $\operatorname{adj}(A^\top A)=cc^\top$, $c_5=D$. The continuous rank-one matrix is nowhere zero, so one can follow its unit line continuously up to a single overall sign. Choose signs by positive inner products at successive points on a refining grid. Uniform continuity of the true unit vector makes the choices consistent on sufficiently fine grids. Its length is the square root of the trace of $cc^\top$. This recovers the claimed products.
+
+Under $\Prb_0$, with positive probability $D$ hits zero before $T$, by strict positivity of transition densities and the existence of opposite signs on open sets. At the first hit reflect all subsequent staple paths in the three-plane they then span. The reference staple law is preserved by the strong Markov property and orthogonal invariance. The Gram path of the four staples stays fixed and $D(0)D(T)$ changes sign on that event, apart from null endpoints. This proves the failure of measurability. Equivalence transfers the conclusions to every finite coefficient.
+\end{proof}
+\mini{Finite observations of two traces}
+At any finite set of distinct times, a function of $X,Y$ invariant under the shared-link redraw must be constant. Under $\Prb_0$, conditional on the staples the joint density of the $U$ samples is positive relative to product Haar. The map at each time to two dot products has image a filled ellipse with positive density inside, almost surely. A redraw-invariant function must be constant almost everywhere on each such product of ellipses. All products contain an open neighbourhood of zero, so the constants agree. Equivalence transfers the result. Continuous observation is essential to Proposition~\ref{merger}.
+
+\sect{An explicit finite-grid calculation}
+Take a physical interval of length one. Write $h=1/n$, $X_i=X(ih)$ and similarly for $Y$. Put $\delta_i X=X_{i+1}-X_i$ and
+\[
+ F_n=h\sum_{i<n}X_iY_i+2\sum_{i<n}\delta_i X\,\delta_i Y,\qquad
+ J=\int_0^1 Z(t)\dd t,\qquad i=0,\ldots,n-1 .
+\]
+Under $\Prb_0$, this estimator obeys
+\begin{equation}\label{rates}
+ \lim_n n\E_0(F_n-J)^2=147/16,\qquad
+ \lim_n n\|Q_U F_n\|_0^2=507/64 ,
+\end{equation}
+where $Q_U$ here uses the reference law.
+\mini{Derivation}
+Write $\dd A=b_A\dd t+\sigma_A\dd W$ for $A=X,Y$ using the direct spherical equations driven by one vector of Brownian noises. A unit column of speed $k$ has volatility $\sqrt{k/2}(I-vv^\top)$ and drift $-3kv/4$. Write $c_{AB}=\sigma_A\sigma_B^\top$. By \eqref{bracket}, the leading term of $F_n-J$ is
+\[
+ 2\sum_i\left[(\sigma_{X,i}\delta_i W)(\sigma_{Y,i}\delta_i W)-hc_{XY,i}\right],
+\]
+with remainder $O(h)$ in $L^2$. Here are details of the error estimate. The left integral error for $XY$ is a stochastic integral with time weight bounded by $h$ including its drift part. For the bracket error, apply the product rule on each interval to the two increments about the left endpoint and subtract the true bracket. This leaves integrals of $X_t-X_i$ against $\dd Y_t$ and the reverse. The process and coefficient increments have fourth moments $O((t-ih)^2)$ by smooth bounded coefficients on compact spheres. Freezing the two volatility factors therefore gives squared error $O(h^3)$ per interval in the martingale integrals by the isometry, including the discarded drift inside the increment. These errors are orthogonal between intervals. In the drift integrals variation of the drift gives $O(h)$ in total norm by Cauchy--Schwarz. With frozen drift the integrated martingale increments have squared norm $O(h^3)$ each and are orthogonal across intervals. The drift against drift contributes $O(h)$ in total norm.
+
+The Gaussian fourth moment gives the first limit as $4\E_0(c_{XX}c_{YY}+c_{XY}^2)$, where $c_{XX}=2(1-X^2)$, $c_{YY}=2(1-Y^2)$ and $c_{XY}=(Z-XY)/2$. By Haar symmetry the two expectations inside the sum are $9/4$ and $3/64$.
+
+Replace $U$ by an independent copy $U'$ keeping both staples. Crossed brackets $c_{XY'},c_{YX'}$ vanish and $c_{XX'}=\tfrac32(U\cdot U'-XX')$, with the analogous formula for $Y$. The limiting scaled mixed error moment is $4\E_0(c_{XX'}c_{YY'})=4(3/2)^2(3/4)^2/4=81/64$ by conditioning on $U,U'$. Subtract this from the first limit using $\|Q_U F_n\|_0^2=\tfrac12\E_0(F_n-F_n')^2$. This proves \eqref{rates}.
+
+\sect{Uniform resampling on a fixed set}
+Let $m_1,M_1$ be the minimum and maximum of the unit one-link heat density and put $\nu=e^{-8a}m_1/M_1>0$. A link meets four plaquettes. For a set $J$ of at most $k$ links, put $l=\lceil(\log4)\nu^{-k}\rceil$. We will use
+\begin{equation}\label{patch}
+          B_J\ge\gamma(k)Q_J,\qquad
+          \gamma(k)=\tfrac14 e^{-16akl},
+\end{equation}
+with no dependence on $T$, the outside histories or the ambient volume.
+\mini{Alternate observations in physical time}
+Fix the exterior. The part of the tilt depending on $J$ has absolute potential at most $4ak$. Hence the unnormalised unit kernel has minimum-to-maximum ratio at least $\nu^k$. Multiplication by any common future amplitude and row normalisation give all transition rows a common mass at least $\nu^k$ using the normalised amplitude times Haar. This works in reverse time too. With an endpoint fixed beyond the target, its remaining heat kernel supplies the future amplitude. Thus the effect of changing an initial position on a position $l$ units away in total variation is at most $(1-\nu^k)^l\le1/4$.
+
+Record the joint positions at $0,l,\ldots,\lfloor T/l\rfloor l$. Retain either the even or the odd positions with equal probability and draw the remainder conditionally. The other positions are conditionally independent. A changed retained position affects at most two neighbours of opposite parity, by at most $1/4$ each with the other endpoint fixed. The same estimate holds at free ends. Maximal coupling, followed by the triangle inequality for multiple changes, contracts expected Hamming distance by at most $(1+2/4)/2=3/4$ on average.
+
+The mean of the two conditional projections is positive self-adjoint. On bounded centred functions of the recorded positions its powers decay like $(3/4)^n$ times a fixed prefactor by coupling to stationarity. By the spectral theorem and density the centred norm is at most $3/4$. The operator has range in the space of recorded positions, so this holds for whole-path tests as well.
+\mini{Remove the conditioning}
+Given one colour of positions the intervals are independent and have length at most $2l$. Each interval has density ratio at most $e^{16akl}$ relative to independent link paths with the same pins. Comparing squared distances to functions missing one link and to constants gives an interval gap at least $e^{-16akl}$ by product variance tensorisation.
+
+A simultaneous update of one link on all intervals preserves this rate. Split the product space by constant and centred factors on each interval. On each nonconstant component the defect of a product of projections dominates its defect on a chosen centred interval. Sum over links and components. Removing the pins increases each conditional variance on average. Average both colours and use the preceding loss of at least $1/4$ to obtain \eqref{patch}. For $T<l$ use interval comparison directly.
+
+
+\sect{The boundary correlation and a finite-size criterion}\label{cube}
+Fix $L\ge2$ and $M\ge L+5$. Let $S$ be the links with both endpoints in a translate of $\{0,\ldots,L-1\}^3$. Let $\bd$ be the links outside $S$ that share a plaquette with a link in $S$. All remaining links are called distant. For each fixed link the numbers of translates in which it belongs to $S$ and $\bd$ are respectively
+\[
+ n=(L-1)L^2,\qquad b=2L^2+4L(L-1),\qquad p=n/b=\frac{L(L-1)}{6L-4}.
+\]
+Indeed, for each orientation the exterior has $2L^2$ normal links and $4L(L-1)$ links displaced one transverse step from an inside edge. Every crossing plaquette has one inside link and three boundary links. Given boundary paths, a single continuous crossing trace for each inside surface edge therefore recovers all those edges by Proposition~\ref{merger}, almost surely under the joint law. Looking at scalar histories can retain extensive information.
+\mini{Definition of the test}
+Freeze paths outside $S\cup\bd$. For a real $L^2$ boundary function $h$, let
+\[
+ A=\ip h{B_{\bd}h},\quad
+ g_\ell=Q_SQ_\ell h,\quad G=\sum_{\ell\in\bd}g_\ell=Q_SB_{\bd}h.
+\]
+The inside dependence of $g_\ell$ uses only links sharing a square with $\ell$. This follows by conditioning in \eqref{wilson}. For $P_SW=0$ and $s\ge0$ let
+\begin{equation}\label{memory}
+ \cN_s(W)^2=\|B_S^{-1/2}e^{-sB_S/2}W\|^2
+ =\int_s^\infty\ip W{e^{-uB_S}W}\dd u,\qquad
+ \cD_L(s)=\sup_{A>0}\frac{\cN_s(G)^2}{A}.
+\end{equation}
+The inverse is on the centred subspace given the exterior of $S$, by \eqref{patch}. The norm averages the boundary and interior with distant data fixed. The supremum ranges over all $h$, all $T>0$, allowed $M$ and all frozen distant data, using the explicit conditional Wilson tilt. At $A=0$ one has $G=0$. The bound $\|G\|^2\le|\bd|A$ and \eqref{patch} give finiteness at each $L$.
+\begin{theorem}\label{main}
+If $\cD_L(0)<p$ for one $L$, then $\inf_{M\ge7}\Delta_M^{\rm phys}>0$. Conversely, if physical gaps approach zero along increasing volumes, for all $L\ge2$ and $s\ge1$,
+\begin{equation}\label{late}
+ \cD_L(s)\ \ge\ \ee^{-1}\left[\sqrt p-69s^{5/4}/\sqrt L\right]_+^2 .
+\end{equation}
+\end{theorem}
+Here $[t]_+=\max(t,0)$. At $a=0$, $G=0$ by independence. For finite $a>0$, a positive local comparison constant alone does not put $\cD_L(0)$ below threshold.
+
+\sect{From a slow physical test to boundary amplification}
+First relate the two dynamics. If $V(F)\ge g\Var F$ uniformly in $T$ and $M$ in the specified family, then $\Delta_M^{\rm phys}\ge 3\nu^2g/4$. Indeed use $F=f(U_{T/2})$ for smooth physical $f$. Given the other paths the one-time density of a link has maximum-to-minimum ratio at most $\nu^{-2}$. Each of the two endpoint amplitudes has ratio at most $\nu^{-1}$ by the adjacent unit heat kernel estimate or the potential bound on a shorter free interval. Comparison with Haar's Poincar\'e inequality therefore gives
+\[
+       V(F)\le\frac4{3\nu^2}\,\E\sum_j|\nabla_j f(U_{T/2})|^2 .
+\]
+Send $T$ to infinity at fixed $M$. The ground-state transform identifies the resulting gradient form with $\ip{\Omega f}{(H-E_0)\Omega f}$. The variational principle proves the assertion.
+
+Consequently under vanishing physical gaps we can find nonzero centred path tests $F$ in increasing volumes spectrally supported for $B$ in $(0,\lambda]$ with $\lambda\to0$. To see this, choose $M$ with small gap and take $T$ sufficiently large in the preceding one-time test using a physical eigenfunction divided by $\Omega$. This gives arbitrarily small Rayleigh quotients. The kernel of $B$ consists of constants by \eqref{patch} on the whole finite box. Project onto positive rates up to twice the quotient. In particular $\|BF\|^2\le\lambda V(F)$ and $V(BF)\le\lambda^2 V(F)$.
+\mini{Use every translate of the cube}
+Write $V=V(F)>0$, $h_S=P_S F$, $H_S=Q_S F$, $G_S=Q_S B_{\bd}h_S$. Norms now use the full law. For $\gamma_L=\gamma(3n)$, \eqref{patch} gives $\sum_S\|Q_SY\|^2\le n V(Y)/\gamma_L$ for any $Y$. Hence
+\[
+ \frac1n\sum_S\ip{H_S}{BF}
+ \le \frac{\sqrt{V V(BF)}}{\gamma_L}\le\lambda V/\gamma_L .
+\]
+Inside links contribute $V$ to the left side. Distant links contribute nonnegative terms since $Q_j$ commutes with $P_S$ there. The boundary contribution is $(V-M_*)/p$, where
+\[
+ M_*=\frac1b\sum_S\ip{F}{B_{\bd} h_S},\qquad
+ N_*=\frac1b\sum_S\ip{h_S}{B_{\bd} h_S},\qquad \mathcal A=bN_*.
+\]
+This follows by expanding $H_S=F-h_S$. Cauchy--Schwarz gives
+\begin{equation}\label{amplify}
+         \sqrt{V N_*}\ \ge\ M_*\ \ge\ (1+p-p\lambda/\gamma_L)V .
+\end{equation}
+These are statements for one low spectral subspace. No eigenfunction assumption for the resampling operator is needed.
+
+\sect{A signed pairing and a spatial cutoff}
+For $\lambda<\gamma_L$, equation~\eqref{amplify} gives $\mathcal A>0$. The signed pairing $\sum_S\ip{H_S}{G_S}=b(M_*-N_*)$ consequently satisfies
+\begin{equation}\label{signed}
+ \frac{-\sum_S\ip{H_S}{G_S}}{\sqrt{nV\mathcal A}}
+ \ge\frac{\sqrt{N_*/V}-1}{\sqrt p}
+ \ge \sqrt p(1-\lambda/\gamma_L).
+\end{equation}
+Since $\sum_S\ip{H_S}{B_S H_S}=nV$, Cauchy--Schwarz with $B_S^{1/2}$ and its inverse bounds the left side by $\sqrt{\cD_L(0)}$. Apply \eqref{memory} at each frozen exterior and then integrate. Send $\lambda$ to zero with $L$ fixed. We obtain $\cD_L(0)\ge p$. The contrapositive proves the first claim of Theorem~\ref{main}, since each fixed finite box has a positive physical gap.
+
+In fact if $\cD_L(0)<p$, \eqref{signed} excludes the spectral subspace of $B$ in $(0,\lambda]$ for every $\lambda<g=\gamma_L(1-\sqrt{\cD_L(0)/p})$. The same estimates work for every test in this subspace at each $M\ge L+5$ and $T>0$. By the one-time comparison this gives $\Delta_M^{\rm phys}\ge 3\nu^2g/4$ throughout that volume range.
+\mini{Fading the weights at the boundary}
+Let $m\ge1$ be an integer and take graph distance on links joined by common squares. Set
+\[
+ w_{Sj}=\min(1,\dist(j,S^c)/m),\qquad B_{w,S}=\sum_jw_{Sj}Q_j .
+\]
+Translation and axis symmetry give $\sum_S w_{Sj}^2=c\le n$ independent of $j$. Expanding the square gives the identity
+\[
+ \sum_S\|B_{w,S}F\|^2=c\|BF\|^2-
+ \tfrac12\sum_{j,k}\sum_S(w_{Sj}-w_{Sk})^2\ip{Q_j F}{Q_k F}.
+\]
+For distinct non-neighbours the pairing is $\|Q_jQ_k F\|^2\ge0$. For neighbours the weights differ by at most $1/m$. At most $8mn/L$ translates place a given link inside within distance $m$ of the exterior. Each step moves endpoints by at most one in each coordinate, so the cube eroded by $m$ layers is safe. When $8m/L<1$, the lost fraction is at most $2m/(L-1)+4m/L\le8m/L$ by comparing the three side counts. Otherwise the estimate is trivial.
+
+For two neighbouring links with different weights, at least one is inside this collar, so use the union of the two counts. Bound the absolute pairing by half the sum of squares and use degree twelve. It follows that
+\begin{align}
+ \sum_S\|B_{w,S}F\|^2&\le nV\big(\lambda+96/(mL)\big),\label{collar1}\\
+ \sum_S\ip F{(B_S-B_{w,S})F}&\le 8mnV/L .\label{collar2}
+\end{align}
+The nonnegative far pairings are essential. Bounding every pairing by absolute value in the expansion would lose the spatial estimate.
+
+
+\sect{How late must the correlation persist?}
+For $s\ge1$ put $H_S^>=\one_{(1/s,\infty)}(B_S)H_S$ and $X=\sum_S\ip{H_S^>}{B_S H_S^>}$. By spectral orthogonality this is $\sum_S\ip{H_S^>}{B_S H_S}$. Split $B_S$ using the weights above. We have $\sum_S\|H_S^>\|^2\le sX$ and $B_{w,S}H_S=B_{w,S}F$. For the remainder use $0\le B_S-B_{w,S}\le B_S$ and form Cauchy--Schwarz. Equations~\eqref{collar1}--\eqref{collar2} give
+\[
+ X\le\sqrt{sX}\sqrt{nV\big(\lambda+96/(mL)\big)}
+                +\sqrt X\sqrt{8mnV/L}.
+\]
+Choose $m=\lceil\sqrt s\rceil$ between $\sqrt s$ and $2\sqrt s$. Since $\sqrt{96}+4<14$,
+\begin{equation}\label{high}
+             \sqrt{X/(nV)}\le \sqrt{s\lambda}+14s^{1/4}/\sqrt L .
+\end{equation}
+\mini{The energy of the force}
+For $j\in S$ we have $Q_jG_S=\sum_{\ell\in\bd,\,\ell\sim j}Q_j Q_\ell h_S$ by locality. Each term has norm at most $\|Q_\ell h_S\|$. An inside link lies along at most two faces and has at most three neighbours outside per such face. A normal boundary link has at most four inside neighbours and a displaced parallel link has one. Cauchy--Schwarz in each row followed by the column count gives
+\[
+               \sum_S\ip{G_S}{B_SG_S}\le 6\cdot4\,\mathcal A .
+\]
+\mini{Separate the two spectral ranges}
+At rates $x>1/s$ one has $1/x\le s^2x$. Thus the high part of the numerator of \eqref{signed} has absolute value at most $s\sqrt{24 X\mathcal A}$ by Cauchy--Schwarz with $B_S^{\pm1/2}$. At $0<x\le1/s$, use $1/x\le\ee\,e^{-sx}/x$. The low part is bounded by $\sqrt{\ee nV\cD_L(s)\mathcal A}$. Combine the estimates to get
+\[
+ \sqrt p(1-\lambda/\gamma_L)
+ \le\sqrt{\ee\cD_L(s)}
+   +\sqrt{24}\,s\left(\sqrt{s\lambda}+14s^{1/4}/\sqrt L\right).
+\]
+Send $\lambda$ to zero with $L,s$ fixed. Since $14\sqrt{24}<69$, this proves \eqref{late}. If $L\ge512$, then $s_L=L^{4/5}/128\ge1$, $p\ge L/8$ and $69/128^{5/4}<1/(2\sqrt8)$. We conclude
+\begin{equation}\label{threshold}
+                        \cD_L(s_L)\ge L/(32\ee).
+\end{equation}
+
+\sect{Prediction from shells}
+For each boundary link $\ell$, take $D_\ell$ to be the inside links within graph distance $r\ge1$ of $\ell$ in the full plaquette adjacency graph. Both $|D_\ell|$ and the number of these sets containing any inside link are at most $k_r=3(2r+1)^3$ because each step changes the base by at most one in each coordinate. With the convention of Section~\ref{cube}, put
+\[
+ R_r=\sum_{\ell\in\bd}Q_{D_\ell}g_\ell,\qquad
+ T_r=\sum_{\ell\in\bd}P_{D_\ell}g_\ell,\qquad G=R_r+T_r .
+\]
+Both sums are centred given the exterior of $S$ by nesting. The only inside variables needed by each term of $T_r$ are on the shell at distance $r+1$ from its own $\ell$. Indeed the inside dependence of $g_\ell$ lies at distance one. The conditional density on $D_\ell$ uses only adjacent links outside $D_\ell$. All boundary data remain available.
+\begin{proposition}\label{shell}
+With $\cD^{\rm sh}_{L,r}(s)=\sup_{A>0}\cN_s(T_r)^2/A$ over the same data as in \eqref{memory},
+\begin{equation}\label{difference}
+ \cN_s(R_r)^2\le\frac{k_r}{\gamma(k_r)}A,\qquad
+ \left|\sqrt{\cD_L(s)}-\sqrt{\cD^{\rm sh}_{L,r}(s)}\right|
+       \le\sqrt{k_r/\gamma(k_r)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any $Y$, self-adjointness and Cauchy--Schwarz give
+\[
+ |\ip Y{R_r}|\le
+ \Big(\sum_\ell\|Q_{D_\ell}Y\|^2\Big)^{1/2}
+ \Big(\sum_\ell\|g_\ell\|^2\Big)^{1/2}
+ \le\sqrt{k_r/\gamma(k_r)}\,\|B_S^{1/2}Y\|\sqrt A .
+\]
+Use \eqref{patch} and the overlap count on the first sum and contractivity of $Q_S$ on the second. Duality gives the first claim at $s=0$, and the semigroup decreases this norm. Apply the triangle inequality in both directions before taking suprema.
+\end{proof}
+At fixed finite $a$, take $r(L)=\lfloor(\log\log L)^{1/4}\rfloor$ for sufficiently large $L$. Then $k_r=o(\log\log L)$ and
+\[
+ \log\big(k_r/\gamma(k_r)\big)=\log(4k_r)+16ak_r\lceil(\log4)\nu^{-k_r}\rceil=o(\log L).
+\]
+Thus the error in the square roots in \eqref{difference} is $L^{o(1)}=o(\sqrt L)$. If the physical gaps approach zero, \eqref{threshold} forces
+\begin{equation}\label{target}
+           \boxed{\displaystyle \cD^{\rm sh}_{L,r(L)}(s_L)
+                      \ge (1-o(1))\,L/(32\ee).}
+\end{equation}
+This conclusion also holds for each sequence of tests meeting the earlier threshold up to relative $o(1)$. It does not require a single common predictor from one shell.
+
+
+\sect{What the angular result can exclude}
+The proof through \eqref{target} did not use direction tests. We can now apply Theorem 3 of draft 002 separately. Adopt its surface graph, exterior-prescribed tree, unit directions and normalised distance on the sphere. For either $W=G$ or $W=T_r$ use the weight
+\[
+ \E_{W,s}\Phi=
+   \frac1{\cN_s(W)^2}\int_s^\infty
+         \E\big[(e^{-uB_S/2}W)^2\Phi(u,U)\big]\dd u ,
+\]
+whenever the denominator is positive. Allow any admissible measurable observer rule at each time $u$ with tree radius $b_{\rm obs}=o(L)$. Both choices of $W$ satisfy $\|W\|^2\le|\bd|A$ by Cauchy--Schwarz and contractivity.
+
+Suppose $\E_{W,s}d_{\rm Lip}(\mu_u,\omega)\ge\eta$ with $0<\eta<2/3$. This distance is at most one. Times where the instantaneous mean bias under the squared test is at least $\eta/2$ must carry at least $\eta/2$ of the weight. At such times draft 002 bounds the remaining squared norm by $e^{-\lambda_*u}\|W\|^2$ with $\lambda_*=c_{a,\eta}(6L^2-12L+8)/(1+b_{\rm obs})$ for large $L$. Integration gives
+\[
+ \cN_s(W)^2\le\frac{2e^{-\lambda_*s}}{\eta\lambda_*}\|W\|^2.
+\]
+At $s=s_L$ this contradicts any fixed positive lower bound on $\cN_{s_L}(W)^2/(LA)$ for large $L$. Thus the weighted mean angular discrepancy of such tests must tend to zero. The statement concerns each prescribed observation rule and each of the two weights separately.
+\boxnote{The remaining scalar estimate}{Proving $\cD^{\rm sh}_{L,r(L)}(s_L)=o(L)$ uniformly at a fixed $a$ would contradict \eqref{target}. Even a strict improvement of the lower coefficient along a diverging subsequence would suffice. Neither angular uniformity nor a small unweighted variance of a shell predictor controls the inverse of $B_S$ near zero. The signed sum inside that inverse is the open issue.}
+\mini{What to test first}
+Check the use of full path resampling in \eqref{patch}, the signed boundary pairing \eqref{signed}, the non-neighbour term in the cutoff and the order of limits in \eqref{late}. The shell comparison permits different predictors for different boundary links. Replacing all of them by a single measurability constraint on a deep interior would require a further argument.
+
+\sect{Independent finite checks and references}
+\mini{A second computation for the time grid}
+For \eqref{rates} write $F_n=\sum_{i,j}K_{ij}X_iY_j$ with $K=h\,\operatorname{diag}(1,\dots,1,0)+2D^\top D$ and $D$ the forward difference matrix. Put $p_d=e^{-3dh/4}$, $q_d=e^{-9dh/4}$, $d_1=|i-k|$, $d_2=|j-l|$, and let $o$ be the length in steps of the overlap of the two intervals with endpoints $(i,k),(j,l)$. At the reference law,
+\begin{align*}
+ \E_0[X_iY_jX_kY_l]
+  &=\frac{q_{d_1+d_2}}{16}\,p_{d_1+d_2-2o}\frac{1+3e^{-2oh}}4 ,\\
+ \E_0[P_U(X_iY_j)P_U(X_kY_l)]
+  &=\frac{q_{d_1+d_2}}{64}\,p_{|i-j|+|k-l|}.
+\end{align*}
+For the first formula integrate the staples and strip nonoverlapping ends from the two remaining dot products by the Markov property and reversibility. On the overlap the squared dot product has traceless quadratic rate two. For the second, integrate out $U$ first using its coordinate covariance. For the comparison with $J$,
+\[
+ \E_0[X_iY_j Z(t)]=p_{|i-j|}e^{-9(|ih-t|+|jh-t|)/4}/16,\qquad
+ \E_0[Z(0)Z(t)]=e^{-9t/2}/4 .
+\]
+The script contracts these moments directly. At 1024 intervals the two scaled results are $9.167363$ and $7.904925$, compared with $9.187500$ and $7.921875$ in the limit. These values apply to the reference process.
+
+Other checks in \texttt{checks/003/} cover the orientation lift, the cube counts and projection identities on a small binary ring. The ring has no claim to reproduce the Wilson spectrum. No computation supplies the uniform bound in the preceding section.
+\begin{thebibliography}{5}\small
+\bibitem{ks} J. Kogut and L. Susskind, \href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories}, Phys. Rev. D \textbf{11} (1975), 395--408.
+\bibitem{bp} C. B\"ar and F. Pf\"affle, \href{https://arxiv.org/abs/1108.5082}{Wiener measures on Riemannian manifolds and the Feynman--Kac formula}, Theorem 6.2.
+\bibitem{ssz} H. Shen, S. A. Smith and R. Zhu, \href{https://arxiv.org/abs/2202.00880}{A new derivation of the finite $N$ master loop equation for lattice Yang--Mills}, especially the merger terms. The stochastic evolution there differs from our physical path law.
+\bibitem{polar} S. Ramasubramanian, \href{https://doi.org/10.1007/BF00718043}{Hitting of submanifolds by diffusions}, Probab. Theory Relat. Fields \textbf{78} (1988), 149--163.
+\bibitem{watson} N. J. Watson, \href{https://arxiv.org/abs/hep-th/9311126}{Solution of the $\SU$ Mandelstam constraints}. Related orientation information at one time, as discussed in draft 001.
+\end{thebibliography}
+\end{document}
